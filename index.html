@@ -373,7 +373,41 @@
 
         @keyframes stationOverLimitBlink { 0%, 100% { background-color:#fee2e2; color:#991b1b; opacity:1; } 50% { background-color:#dc2626; color:#ffffff; opacity:.35; } }
         .station-over-limit { animation: stationOverLimitBlink .8s steps(2, start) infinite !important; border:3px solid #dc2626 !important; }
-    </style>
+    
+/* Readable UI v2026-11-29 */
+html,body{background:#edf2f7;font-family:Arial,sans-serif}
+.app-container{padding:8px 5px 24px}
+#captureArea{max-width:960px;background:#fff;padding:8px;border-radius:16px;box-shadow:0 4px 20px #172b4d12}
+.header-bar{grid-template-columns:1fr auto 1fr;gap:5px;padding:12px 8px;border-radius:12px;margin-bottom:8px}
+.header-bar>div:first-child{font-size:clamp(14px,3.8vw,21px);line-height:1.2}
+#brandLabel{font-size:clamp(15px,4vw,24px);white-space:nowrap}
+#siteSelect{max-width:100%;font-size:14px;background:white;border:1px solid #64748b;border-radius:8px;padding:6px 3px}
+#stationStandardStatus{border-radius:8px;margin-bottom:10px;font-size:14px}
+.grid-wrapper{border:1px solid #94a3b8;border-radius:10px;overflow:hidden;background:#cbd5e1}
+.header-cell{padding:5px 1px;min-height:30px;border-left:1px solid #64748b;font-size:clamp(11px,3.2vw,16px)}
+.day-header{min-height:36px}
+.date-label{font-size:clamp(10px,2.9vw,14px);padding:2px 0;background:transparent;white-space:nowrap}
+.cell{min-width:0;padding:0 1px;min-height:36px;border-left:1px solid #cbd5e1;border-bottom:0}
+.cell:has(.hour-select){min-height:35px;padding-top:6px}
+.cell:has(.employee-select){min-height:44px;padding-bottom:5px}
+.cell select{min-width:0;min-height:32px;line-height:1.25}
+.cell select.employee-select{font-family:Arial,sans-serif!important;font-size:clamp(14px,4vw,22px)!important;font-weight:800!important}
+.cell select.hour-select{font-size:clamp(12px,3.3vw,17px)!important;color:#1746a2!important;font-weight:700!important;direction:ltr}
+.separator-row{border-bottom:4px solid #94a3b8!important}
+.messages-row{min-height:65px;padding:8px}
+.messages-input{font-size:17px}
+.management-area{max-width:960px;margin-top:12px}
+.management-row,.stats-row{background:#fff;border-radius:14px;box-shadow:0 3px 12px #172b4d0d}
+.manage-box{min-height:48px;gap:8px}
+.manage-box input{font-size:16px;max-width:32vw}
+.manage-box button{width:36px;height:36px;background:#166534}
+#smartScheduler{border:1px solid #cbd5e1!important;border-radius:14px!important}
+#smartScheduler button{min-height:42px}
+.stats-table{max-width:100%}
+@media(max-width:480px){#captureArea{padding:5px}.header-bar{padding:8px 5px}.header-bar button{font-size:11px}.management-row .flex.justify-center{gap:6px;flex-wrap:wrap}}
+@media print{#captureArea{box-shadow:none;padding:0}.app-container{padding:0}}
+
+</style>
 </head>
 <body>
 
