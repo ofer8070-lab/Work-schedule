@@ -339,6 +339,7 @@ html,body{background:#f3f3f3!important;color:#111!important}
 .closed-overlay{background:repeating-linear-gradient(45deg,#fff,#fff 10px,#ddd 10px,#ddd 20px)!important;box-shadow:inset 0 0 0 2px #555}
 .closed-msg-input{color:#111!important}
 
+.manage-dropdown{border:1px solid #cbd5e1;border-radius:8px;background:white;padding:8px;margin-top:6px}.manage-dropdown summary{cursor:pointer;font-weight:bold;padding:5px;list-style:none;display:flex;justify-content:space-between}.manage-dropdown summary::after{content:'▾'}.manage-dropdown[open] summary::after{content:'▴'}.manage-dropdown .manage-box{flex-wrap:wrap;justify-content:center}.manage-dropdown select{border:1px solid #aaa;border-radius:6px;padding:6px;max-width:100%}
 </style>
 </head>
 <body>
@@ -348,7 +349,7 @@ html,body{background:#f3f3f3!important;color:#111!important}
             <summary style="cursor:pointer;font-weight:bold;padding:6px;list-style:none" aria-label="הגדרות">⚙️ הגדרות</summary>
             <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;padding:8px 0">
                 <a href="https://chatgpt.com/?q=%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%A9%D7%93%D7%A8%D7%92%20%D7%90%D7%AA%20%D7%90%D7%A4%D7%9C%D7%99%D7%A7%D7%A6%D7%99%D7%99%D7%AA%20%D7%A1%D7%99%D7%93%D7%95%D7%A8%20%D7%94%D7%A2%D7%91%D7%95%D7%93%D7%94%20%D7%A9%D7%9C%D7%99.%20%D7%9E%D7%90%D7%92%D7%A8%20GitHub%3A%20ofer8070-lab%2FWork-schedule.%20%D7%A7%D7%99%D7%A9%D7%95%D7%A8%3A%20https%3A%2F%2Fofer8070-lab.github.io%2FWork-schedule%2F%20.%20%D7%91%D7%93%D7%95%D7%A7%20%D7%90%D7%AA%20%D7%94%D7%A7%D7%95%D7%93%20%D7%94%D7%A2%D7%93%D7%9B%D7%A0%D7%99%20%D7%9C%D7%A4%D7%A0%D7%99%20%D7%91%D7%99%D7%A6%D7%95%D7%A2%20%D7%A9%D7%99%D7%A0%D7%95%D7%99%D7%99%D7%9D." target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#222;color:white;border-radius:8px;padding:10px 14px;text-decoration:none;font-weight:bold">שדרוג באמצעות ChatGPT</a>
-                <a id="updateAppLink" href="https://ofer8070-lab.github.io/Work-schedule/?refresh=20261130-8a" style="display:inline-block;border:1px solid #777;border-radius:8px;padding:10px 14px;background:white;color:#111;font-weight:bold;text-decoration:none">🔄 עדכן גרסה</a><small id="appBuildLabel" style="display:block;width:100%;text-align:right;color:#555">גרסה 2026.11.30.8a</small>
+                <a id="updateAppLink" href="https://ofer8070-lab.github.io/Work-schedule/?refresh=20261130-8b" style="display:inline-block;border:1px solid #777;border-radius:8px;padding:10px 14px;background:white;color:#111;font-weight:bold;text-decoration:none">🔄 עדכן גרסה</a><small id="appBuildLabel" style="display:block;width:100%;text-align:right;color:#555">גרסה 2026.11.30.8b</small>
 <script>
 (function(){
  const link=document.getElementById('updateAppLink');
@@ -408,20 +409,20 @@ html,body{background:#f3f3f3!important;color:#111!important}
                     </label>
                 </div>
 
-                <div class="manage-box mt-1">
-                    <span class="text-sm font-bold text-slate-600">👥 הוספת עובד:</span>
-                    <div class="manage-box-controls">
+<details class="manage-dropdown"><summary>👥 הוספת עובד</summary><div class="manage-box"><select id="existingEmployees" aria-label="עובדים קיימים"></select><div class="manage-box-controls">
+
+
                         <input type="text" id="newEmployeeInput" placeholder="שם...">
                         <button onclick="addEmployee()">+</button>
                     </div>
-                </div>
-                <div class="manage-box">
-                    <span class="text-sm font-bold text-slate-600">⏰ הוספת שעות:</span>
-                    <div class="manage-box-controls">
+</div></details>
+<details class="manage-dropdown"><summary>⏰ הוספת שעות</summary><div class="manage-box"><select id="existingHours" aria-label="שעות קיימות"></select><div class="manage-box-controls">
+
+
                         <input type="text" id="newHourInput" placeholder="שעה...">
                         <button onclick="addHour()">+</button>
                     </div>
-                </div>
+</div></details>
                 
                 <div style="padding:10px;border:1px solid #cbd5e1;border-radius:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center"><span style="font-weight:bold">שיתוף סידור התחנה</span><button type="button" onclick="sendPersonalSchedule()" style="background:#166534;color:white;border-radius:8px;padding:9px;font-weight:bold">שלח בוואטסאפ</button><button type="button" onclick="copyPersonalSchedule()" style="border:1px solid #64748b;border-radius:8px;padding:9px">העתק קישור</button><input id="personalLink" readonly hidden aria-label="קישור לסידור התחנה" style="width:100%;border:1px solid #64748b;padding:8px;direction:ltr"></div>
                 <div class="flex justify-center mt-3 gap-4">
@@ -657,6 +658,11 @@ html,body{background:#f3f3f3!important;color:#111!important}
         }
 
         function refreshAllDropdowns() {
+            for(const [id,items,label] of [['existingEmployees',employeeOptions,'עובדים קיימים'],['existingHours',hourOptions,'שעות קיימות']]){
+                const el=document.getElementById(id);if(!el)continue;
+                el.replaceChildren(new Option(label,''));
+                items.filter(Boolean).forEach(v=>el.add(new Option(v,v)));
+            }
             const maxRowIdx = 2 + (pairCount * 2);
             for (let rowIdx = 2; rowIdx < maxRowIdx; rowIdx++) {
                 const isHourRow = (rowIdx + 1) % 2 !== 0; 
