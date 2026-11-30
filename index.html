@@ -394,7 +394,7 @@ html,body{background:#f3f3f3!important;color:#111!important}
             <summary style="cursor:pointer;font-weight:bold;padding:6px;list-style:none" aria-label="הגדרות">⚙️ הגדרות</summary>
             <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;padding:8px 0">
                 <a href="https://chatgpt.com/?q=%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%A9%D7%93%D7%A8%D7%92%20%D7%90%D7%AA%20%D7%90%D7%A4%D7%9C%D7%99%D7%A7%D7%A6%D7%99%D7%99%D7%AA%20%D7%A1%D7%99%D7%93%D7%95%D7%A8%20%D7%94%D7%A2%D7%91%D7%95%D7%93%D7%94%20%D7%A9%D7%9C%D7%99.%20%D7%9E%D7%90%D7%92%D7%A8%20GitHub%3A%20ofer8070-lab%2FWork-schedule.%20%D7%A7%D7%99%D7%A9%D7%95%D7%A8%3A%20https%3A%2F%2Fofer8070-lab.github.io%2FWork-schedule%2F%20.%20%D7%91%D7%93%D7%95%D7%A7%20%D7%90%D7%AA%20%D7%94%D7%A7%D7%95%D7%93%20%D7%94%D7%A2%D7%93%D7%9B%D7%A0%D7%99%20%D7%9C%D7%A4%D7%A0%D7%99%20%D7%91%D7%99%D7%A6%D7%95%D7%A2%20%D7%A9%D7%99%D7%A0%D7%95%D7%99%D7%99%D7%9D." target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#222;color:white;border-radius:8px;padding:10px 14px;text-decoration:none;font-weight:bold">שדרוג באמצעות ChatGPT</a>
-                <a id="updateAppLink" href="https://ofer8070-lab.github.io/Work-schedule/?refresh=20261130-9" style="display:inline-block;border:1px solid #777;border-radius:8px;padding:10px 14px;background:white;color:#111;font-weight:bold;text-decoration:none">🔄 עדכן גרסה</a><small id="appBuildLabel" style="display:block;width:100%;text-align:right;color:#555">גרסה 2026.11.30.9</small>
+                <a id="updateAppLink" href="https://ofer8070-lab.github.io/Work-schedule/?refresh=20261130-8" style="display:inline-block;border:1px solid #777;border-radius:8px;padding:10px 14px;background:white;color:#111;font-weight:bold;text-decoration:none">🔄 עדכן גרסה</a><small id="appBuildLabel" style="display:block;width:100%;text-align:right;color:#555">גרסה 2026.11.30.8</small>
 <script>
 (function(){
  const link=document.getElementById('updateAppLink');
@@ -478,7 +478,7 @@ html,body{background:#f3f3f3!important;color:#111!important}
                     </div>
                 </div>
                 
-                <div style="padding:10px;border:1px solid #cbd5e1;border-radius:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center"><span style="font-weight:bold">שיתוף סידור התחנה</span><button type="button" id="publishCloud" style="background:#166534;color:white;border-radius:8px;padding:9px;font-weight:bold">פרסם סידור בענן</button><button type="button" id="shareCloud" style="border:1px solid #64748b;border-radius:8px;padding:9px">שלח קישור קבוע</button><small id="cloudStatus" style="width:100%;text-align:center"></small><button type="button" onclick="sendPersonalSchedule()" style="background:#166534;color:white;border-radius:8px;padding:9px;font-weight:bold">שלח בוואטסאפ</button><button type="button" onclick="copyPersonalSchedule()" style="border:1px solid #64748b;border-radius:8px;padding:9px">העתק קישור</button><input id="personalLink" readonly hidden aria-label="קישור לסידור התחנה" style="width:100%;border:1px solid #64748b;padding:8px;direction:ltr"></div>
+                <div style="padding:10px;border:1px solid #cbd5e1;border-radius:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center"><span style="font-weight:bold">שיתוף סידור התחנה</span><button type="button" onclick="sendPersonalSchedule()" style="background:#166534;color:white;border-radius:8px;padding:9px;font-weight:bold">שלח בוואטסאפ</button><button type="button" onclick="copyPersonalSchedule()" style="border:1px solid #64748b;border-radius:8px;padding:9px">העתק קישור</button><input id="personalLink" readonly hidden aria-label="קישור לסידור התחנה" style="width:100%;border:1px solid #64748b;padding:8px;direction:ltr"></div>
                 <div class="flex justify-center mt-3 gap-4">
                     <!-- כפתור הוספת/הסרת שורות -->
                     <button id="rowToggleBtn" class="row-toggle-btn" title="לחיצה להוספה | לחיצה כפולה להסרה">
@@ -1156,32 +1156,9 @@ html,body{background:#f3f3f3!important;color:#111!important}
   }));
   const names=[''],hours=[''],colors=[''];const cells=rows.map(row=>row.flatMap(([h,n,c])=>{if(!names.includes(n)){names.push(n);colors.push(c)}if(!hours.includes(h))hours.push(h);return [names.indexOf(n),hours.indexOf(h)]}));const data=[4,siteSelect.options[siteSelect.selectedIndex].text,start,names,hours,colors,cells,closed,messagesArea.value];const raw=encodeURIComponent(JSON.stringify(data)).replace(/%([0-9A-F]{2})/g,(_,x)=>String.fromCharCode(parseInt(x,16)));const token=btoa(raw).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');return 'https://ofer8070-lab.github.io/Work-schedule/view-week.html?s='+token;
  }
- window.getScheduleSnapshotLink=makeLink;
  window.sendPersonalSchedule=function(){const url=makeLink();if(url)location.href='https://wa.me/?text='+encodeURIComponent('סידור עבודה שבועי - '+siteSelect.options[siteSelect.selectedIndex].text+'\n'+url)};
  window.copyPersonalSchedule=async function(){const url=makeLink();if(!url)return;const field=document.getElementById('personalLink');field.hidden=false;field.value=url;try{await navigator.clipboard.writeText(url);alert('הקישור הועתק')}catch(e){field.focus();field.select();}};
 })();
-</script>
-<script type="module">
-import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js';
-import {getAuth,GoogleAuthProvider,signInWithPopup} from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js';
-import {getFirestore,doc,setDoc,serverTimestamp} from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js';
-const app=initializeApp({apiKey:'AIzaSyAGWfcxWJegzLm1crx34nKH8sM6T7JxbZw',authDomain:'daily-sales-a34cc.firebaseapp.com',projectId:'daily-sales-a34cc',appId:'1:1005078843731:web:88f2d5a93381aecbb051a6'},'workSchedule');
-const auth=getAuth(app),db=getFirestore(app),status=document.getElementById('cloudStatus'),publish=document.getElementById('publishCloud');
-const fixed=station=>'https://ofer8070-lab.github.io/Work-schedule/view-week.html?station='+station;
-publish.addEventListener('click',async()=>{
- const link=window.getScheduleSnapshotLink();if(!link)return;
- const station=document.getElementById('siteSelect').value;if(!['grapes','mandelbaum'].includes(station))return;
- if(!confirm('לפרסם את הסידור המלא של התחנה לכל מי שמחזיק בקישור הקבוע?'))return;
- publish.disabled=true;status.textContent='מתחבר לענן…';
- try{
-  const user=auth.currentUser|| (await signInWithPopup(auth,new GoogleAuthProvider())).user;
-  if(user.email?.toLowerCase()!=='ofer8070@gmail.com'||!user.emailVerified)throw Error('יש להתחבר בחשבון המנהל');
-  await setDoc(doc(db,'workSchedulePublished',station),{token:new URL(link).searchParams.get('s'),updatedAt:serverTimestamp()});
-  status.textContent='הסידור פורסם בהצלחה';alert('הסידור פורסם בענן');
- }catch(e){status.textContent='הפרסום נכשל: '+(e.code||e.message);alert(status.textContent)}finally{publish.disabled=false}
-});
-document.getElementById('shareCloud').addEventListener('click',()=>{const sel=document.getElementById('siteSelect');location.href='https://wa.me/?text='+encodeURIComponent('סידור עבודה - '+sel.options[sel.selectedIndex].text+'\n'+fixed(sel.value))});
-status.textContent='Ofer Cloud | יש לפרסם לפני שליחת הקישור הקבוע';
 </script>
 </body>
 </html>
