@@ -394,7 +394,7 @@ html,body{background:#f3f3f3!important;color:#111!important}
             <summary style="cursor:pointer;font-weight:bold;padding:6px;list-style:none" aria-label="הגדרות">⚙️ הגדרות</summary>
             <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;padding:8px 0">
                 <a href="https://chatgpt.com/?q=%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%A9%D7%93%D7%A8%D7%92%20%D7%90%D7%AA%20%D7%90%D7%A4%D7%9C%D7%99%D7%A7%D7%A6%D7%99%D7%99%D7%AA%20%D7%A1%D7%99%D7%93%D7%95%D7%A8%20%D7%94%D7%A2%D7%91%D7%95%D7%93%D7%94%20%D7%A9%D7%9C%D7%99.%20%D7%9E%D7%90%D7%92%D7%A8%20GitHub%3A%20ofer8070-lab%2FWork-schedule.%20%D7%A7%D7%99%D7%A9%D7%95%D7%A8%3A%20https%3A%2F%2Fofer8070-lab.github.io%2FWork-schedule%2F%20.%20%D7%91%D7%93%D7%95%D7%A7%20%D7%90%D7%AA%20%D7%94%D7%A7%D7%95%D7%93%20%D7%94%D7%A2%D7%93%D7%9B%D7%A0%D7%99%20%D7%9C%D7%A4%D7%A0%D7%99%20%D7%91%D7%99%D7%A6%D7%95%D7%A2%20%D7%A9%D7%99%D7%A0%D7%95%D7%99%D7%99%D7%9D." target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#222;color:white;border-radius:8px;padding:10px 14px;text-decoration:none;font-weight:bold">שדרוג באמצעות ChatGPT</a>
-                <a id="updateAppLink" href="https://ofer8070-lab.github.io/Work-schedule/?refresh=20261130-4" style="display:inline-block;border:1px solid #777;border-radius:8px;padding:10px 14px;background:white;color:#111;font-weight:bold;text-decoration:none">🔄 עדכן גרסה</a><small id="appBuildLabel" style="display:block;width:100%;text-align:right;color:#555">גרסה 2026.11.30.4</small>
+                <a id="updateAppLink" href="https://ofer8070-lab.github.io/Work-schedule/?refresh=20261130-5" style="display:inline-block;border:1px solid #777;border-radius:8px;padding:10px 14px;background:white;color:#111;font-weight:bold;text-decoration:none">🔄 עדכן גרסה</a><small id="appBuildLabel" style="display:block;width:100%;text-align:right;color:#555">גרסה 2026.11.30.5</small>
 <script>
 (function(){
  const link=document.getElementById('updateAppLink');
@@ -478,6 +478,7 @@ html,body{background:#f3f3f3!important;color:#111!important}
                     </div>
                 </div>
                 
+                <div style="padding:10px;border:1px solid #cbd5e1;border-radius:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center"><label for="personalEmployee" style="font-weight:bold">סידור אישי לעובד</label><select id="personalEmployee" style="border:1px solid #64748b;border-radius:8px;padding:8px;min-width:110px"></select><button type="button" onclick="sendPersonalSchedule()" style="background:#166534;color:white;border-radius:8px;padding:9px;font-weight:bold">שלח בוואטסאפ</button><button type="button" onclick="copyPersonalSchedule()" style="border:1px solid #64748b;border-radius:8px;padding:9px">העתק קישור</button><input id="personalLink" readonly hidden aria-label="קישור אישי" style="width:100%;border:1px solid #64748b;padding:8px;direction:ltr"></div>
                 <div class="flex justify-center mt-3 gap-4">
                     <!-- כפתור הוספת/הסרת שורות -->
                     <button id="rowToggleBtn" class="row-toggle-btn" title="לחיצה להוספה | לחיצה כפולה להסרה">
@@ -1143,5 +1144,29 @@ html,body{background:#f3f3f3!important;color:#111!important}
             translateToArabic(messagesArea.value);
         }
     </script>
+<script>
+(function(){
+ const sel=document.getElementById('personalEmployee');
+ function refreshPersonal(){const old=sel.value;sel.replaceChildren();const p=new Option('בחר עובד','');sel.add(p);employeeOptions.filter(Boolean).forEach(n=>sel.add(new Option(n,n)));if([...sel.options].some(o=>o.value===old))sel.value=old;}
+ sel.addEventListener('focus',refreshPersonal);
+ refreshPersonal();
+ function makeLink(){
+  const name=sel.value;if(!name){alert('יש לבחור עובד');return null}
+  const start=startDateInput.value;if(!start){alert('יש לבחור תאריך תחילת שבוע לפני השליחה');return null}
+  const days=Array.from({length:7},()=>[]);
+  for(let c=0;c<7;c++){
+   if(JSON.parse(localStorage.getItem(siteSelect.value+'-closedDay-'+c)||'{"closed":false}').closed)continue;
+   for(let r=3;r<2+pairCount*2;r+=2){
+    const emp=document.getElementById('cell-'+r+'-'+c),hour=document.getElementById('cell-'+(r-1)+'-'+c);
+    if(emp?.value===name&&hour?.value)days[c].push(hour.value);
+   }
+  }
+  const data={name,site:siteSelect.options[siteSelect.selectedIndex].text,start,days};
+  return 'https://ofer8070-lab.github.io/Work-schedule/employee.html#'+encodeURIComponent(JSON.stringify(data));
+ }
+ window.sendPersonalSchedule=function(){const url=makeLink();if(url)location.href='https://wa.me/?text='+encodeURIComponent('סידור העבודה האישי שלך:\n'+url)};
+ window.copyPersonalSchedule=async function(){const url=makeLink();if(!url)return;const field=document.getElementById('personalLink');field.hidden=false;field.value=url;try{await navigator.clipboard.writeText(url);alert('הקישור הועתק')}catch(e){field.focus();field.select();}};
+})();
+</script>
 </body>
 </html>
