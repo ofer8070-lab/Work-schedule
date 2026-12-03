@@ -350,7 +350,7 @@ html,body{background:#f3f3f3!important;color:#111!important}
             <summary style="cursor:pointer;font-weight:bold;padding:6px;list-style:none" aria-label="הגדרות"><button type="button" id="freeScheduleToggle" aria-label="שיבוץ חופשי" aria-expanded="false" style="border:1px solid #94a3b8;border-radius:8px;background:white;padding:4px 9px;margin-left:6px;font-size:18px">🔊</button>⚙️ הגדרות</summary>
             <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;padding:8px 0">
                 <a href="https://chatgpt.com/?q=%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%A9%D7%93%D7%A8%D7%92%20%D7%90%D7%AA%20%D7%90%D7%A4%D7%9C%D7%99%D7%A7%D7%A6%D7%99%D7%99%D7%AA%20%D7%A1%D7%99%D7%93%D7%95%D7%A8%20%D7%94%D7%A2%D7%91%D7%95%D7%93%D7%94%20%D7%A9%D7%9C%D7%99.%20%D7%9E%D7%90%D7%92%D7%A8%20GitHub%3A%20ofer8070-lab%2FWork-schedule.%20%D7%A7%D7%99%D7%A9%D7%95%D7%A8%3A%20https%3A%2F%2Fofer8070-lab.github.io%2FWork-schedule%2F%20.%20%D7%91%D7%93%D7%95%D7%A7%20%D7%90%D7%AA%20%D7%94%D7%A7%D7%95%D7%93%20%D7%94%D7%A2%D7%93%D7%9B%D7%A0%D7%99%20%D7%9C%D7%A4%D7%A0%D7%99%20%D7%91%D7%99%D7%A6%D7%95%D7%A2%20%D7%A9%D7%99%D7%A0%D7%95%D7%99%D7%99%D7%9D." target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#222;color:white;border-radius:8px;padding:10px 14px;text-decoration:none;font-weight:bold">שדרוג באמצעות ChatGPT</a>
-                <a id="updateAppLink" href="https://ofer8070-lab.github.io/Work-schedule/?refresh=20261203-9" style="display:inline-block;border:1px solid #777;border-radius:8px;padding:10px 14px;background:white;color:#111;font-weight:bold;text-decoration:none">🔄 עדכן גרסה</a><small id="appBuildLabel" style="display:block;width:100%;text-align:right;color:#555">גרסה 2026.12.03.9</small>
+                <a id="updateAppLink" href="https://ofer8070-lab.github.io/Work-schedule/?refresh=20261203-10" style="display:inline-block;border:1px solid #777;border-radius:8px;padding:10px 14px;background:white;color:#111;font-weight:bold;text-decoration:none">🔄 עדכן גרסה</a><small id="appBuildLabel" style="display:block;width:100%;text-align:right;color:#555">גרסה 2026.12.03.10</small>
 <script>
 (function(){
  const link=document.getElementById('updateAppLink');
@@ -366,7 +366,7 @@ html,body{background:#f3f3f3!important;color:#111!important}
 <label for="freeScheduleText" style="font-weight:bold">שיבוץ חופשי</label>
 <textarea id="freeScheduleText" rows="4" style="display:block;width:100%;box-sizing:border-box;border:1px solid #94a3b8;border-radius:8px;padding:8px;margin:8px 0;font-size:16px" placeholder="מודי עובד ביום שישי בשעות 8-20 וביום שבת 8-12, וזיאד עובד בשבת 12-20"></textarea>
 <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" id="freeScheduleMic" style="border:1px solid #777;border-radius:8px;padding:8px">🎙️ הכתבה</button><button type="button" id="freeSchedulePreview" style="background:#ea580c;color:white;border-radius:8px;padding:8px 14px;font-weight:bold">בדוק ושבץ</button><button type="button" id="freeScheduleClose" style="padding:8px">סגור</button></div>
-<div id="freeScheduleStatus" role="status" style="white-space:pre-wrap;margin-top:8px;font-size:14px"></div></div>
+<div id="freeScheduleProgress" hidden style="margin-top:10px;height:8px;border-radius:8px;background:#e2e8f0;overflow:hidden"><div id="freeScheduleBar" style="height:100%;width:0;background:#ea580c;transition:width .25s"></div></div><div id="freeScheduleStatus" aria-live="polite" role="status" style="white-space:pre-wrap;margin-top:8px;font-size:14px"></div></div>
         <!-- אזור הצילום המדויק -->
         <div id="captureArea">
             <div class="header-bar" id="headerBar">
@@ -1054,7 +1054,7 @@ function parseFreeSchedule(input,names){
  const days=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
  const aliases=['א','ב','ג','ד','ה','ו','ש'];
  const clean=x=>x.replace(/[\u0591-\u05c7]/g,'').trim();
- const esc=x=>x.replace(/[.*+?^$(){}|[\]\\]/g,'\\</body>');
+ const esc=x=>x.replace(/[.*+?^$(){}|[\]\\]/g,m=>'\\'+m);
  const lookup=new Map(names.filter(Boolean).map(n=>[clean(n),n]));
  const namePattern=[...lookup.keys()].sort((a,b)=>b.length-a.length).map(esc).join('|')||'(?!)';
  const pattern=new RegExp('(?<![\\u05d0-\\u05ea])(?:ו)?('+namePattern+')(?=$|[^\\u05d0-\\u05ea])|(?<![\\u05d0-\\u05ea])(?:ו?ב?(?:יום\\s*)?)('+days.join('|')+')(?=$|[^\\u05d0-\\u05ea])|(\\d{1,2})(?::([0-5]\\d))?\\s*(?:[-–—−]|עד)\\s*(\\d{1,2})(?::([0-5]\\d))?(?!\\d|:)','gu');
@@ -1083,9 +1083,17 @@ function parseFreeSchedule(input,names){
    if(!Recognition){status.textContent='אפשר להשתמש במיקרופון של מקלדת האייפון להכתבה בעברית.';field.focus();return;}
    try{const rec=new Recognition();rec.lang='he-IL';rec.interimResults=false;rec.onresult=e=>{field.value+=(field.value?' ':'')+e.results[0][0].transcript;};rec.onerror=()=>{status.textContent='ההכתבה לא זמינה. ניתן להשתמש במיקרופון של המקלדת.';};rec.start();}catch(e){status.textContent='אפשר להכתיב דרך המקלדת.';field.focus();}
  };
- el('freeSchedulePreview').onclick=()=>{
-   const parsed=parseFreeSchedule(field.value,employeeOptions);
+ const btn=el('freeSchedulePreview'), progress=el('freeScheduleProgress'), bar=el('freeScheduleBar');
+ const stage=(message,pct)=>{status.textContent=message;bar.style.width=pct+'%';};
+ const delay=()=>new Promise(resolve=>setTimeout(resolve,350));
+ btn.onclick=async()=>{
+   if(btn.disabled)return;btn.disabled=true;btn.textContent='⏳ משבץ…';progress.hidden=false;bar.style.width='0%';field.blur();
+   const input=field.value, selectedSite=siteSelect.value;
+   try{stage('מנתח את המלל…',20);await delay();
+   const parsed=parseFreeSchedule(input,employeeOptions);
    if(parsed.issues.length){status.textContent=parsed.issues.join('\n');return;}
+   stage('זוהו '+parsed.out.length+' שיבוצים. בודק את הטבלה…',50);await delay();
+   if(siteSelect.value!==selectedSite||field.value!==input){status.textContent='התחנה או המלל השתנו. יש לנסות שוב.';return;}
    const site=siteSelect.value, rows=Array.from({length:7},(_,c)=>Array.from({length:pairCount},(_,i)=>({name:el('cell-'+(3+i*2)+'-'+c).value,hours:el('cell-'+(2+i*2)+'-'+c).value})));
    const plan=[];let needed=pairCount;
    for(const p of parsed.out){
@@ -1099,12 +1107,14 @@ function parseFreeSchedule(input,names){
    }
    const preview=plan.map(p=>p.name+' | '+days[p.day]+' | '+p.hours+(p.old&&p.old!==p.hours?' (במקום '+p.old+')':'')).join('\n');
    status.textContent=preview;
-   if(!window.confirm('שיבוץ בתחנת '+siteSelect.options[siteSelect.selectedIndex].text+':\n'+preview+'\n\nלאשר את השיבוץ?'))return;
+   stage('משבץ בטבלה…\n'+preview,80);
+   // No blocking browser confirmation: the explicit scheduling button applies the parsed instructions.
    for(const p of plan)if(!hourOptions.includes(p.hours))hourOptions.push(p.hours);
    while(pairCount<needed){createPairAt(pairCount);pairCount++;}
    saveLists();refreshAllDropdowns();
    for(const p of plan){const h=el('cell-'+(2+p.i*2)+'-'+p.day),n=el('cell-'+(3+p.i*2)+'-'+p.day);h.value=p.hours;n.value=p.name;localStorage.setItem(site+'-'+h.id,p.hours);localStorage.setItem(site+'-'+n.id,p.name);}
-   validateRules();renderClosedDays();status.textContent='בוצעו '+plan.length+' שיבוצים בהצלחה:\n'+preview;
+   validateRules();renderClosedDays();stage('✅ בוצעו '+plan.length+' שיבוצים בהצלחה:\n'+preview,100);
+   }catch(error){status.textContent='שגיאה בשיבוץ: '+error.message;bar.style.width='0%';}finally{btn.disabled=false;btn.textContent='בדוק ושבץ';}
  };
 })();
 
