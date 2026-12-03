@@ -347,10 +347,10 @@ html,body{background:#f3f3f3!important;color:#111!important}
 
     <div class="app-container" id="appContainer">
         <details id="appUpgradeSettings" dir="rtl" style="margin:6px 4px;text-align:left;color:#111">
-            <summary style="cursor:pointer;font-weight:bold;padding:6px;list-style:none" aria-label="הגדרות">⚙️ הגדרות</summary>
+            <summary style="cursor:pointer;font-weight:bold;padding:6px;list-style:none" aria-label="הגדרות"><button type="button" id="freeScheduleToggle" aria-label="שיבוץ חופשי" aria-expanded="false" style="border:1px solid #94a3b8;border-radius:8px;background:white;padding:4px 9px;margin-left:6px;font-size:18px">🔊</button>⚙️ הגדרות</summary>
             <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;padding:8px 0">
                 <a href="https://chatgpt.com/?q=%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%A9%D7%93%D7%A8%D7%92%20%D7%90%D7%AA%20%D7%90%D7%A4%D7%9C%D7%99%D7%A7%D7%A6%D7%99%D7%99%D7%AA%20%D7%A1%D7%99%D7%93%D7%95%D7%A8%20%D7%94%D7%A2%D7%91%D7%95%D7%93%D7%94%20%D7%A9%D7%9C%D7%99.%20%D7%9E%D7%90%D7%92%D7%A8%20GitHub%3A%20ofer8070-lab%2FWork-schedule.%20%D7%A7%D7%99%D7%A9%D7%95%D7%A8%3A%20https%3A%2F%2Fofer8070-lab.github.io%2FWork-schedule%2F%20.%20%D7%91%D7%93%D7%95%D7%A7%20%D7%90%D7%AA%20%D7%94%D7%A7%D7%95%D7%93%20%D7%94%D7%A2%D7%93%D7%9B%D7%A0%D7%99%20%D7%9C%D7%A4%D7%A0%D7%99%20%D7%91%D7%99%D7%A6%D7%95%D7%A2%20%D7%A9%D7%99%D7%A0%D7%95%D7%99%D7%99%D7%9D." target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#222;color:white;border-radius:8px;padding:10px 14px;text-decoration:none;font-weight:bold">שדרוג באמצעות ChatGPT</a>
-                <a id="updateAppLink" href="https://ofer8070-lab.github.io/Work-schedule/?refresh=20261130-8e" style="display:inline-block;border:1px solid #777;border-radius:8px;padding:10px 14px;background:white;color:#111;font-weight:bold;text-decoration:none">🔄 עדכן גרסה</a><small id="appBuildLabel" style="display:block;width:100%;text-align:right;color:#555">גרסה 2026.11.30.8e</small>
+                <a id="updateAppLink" href="https://ofer8070-lab.github.io/Work-schedule/?refresh=20261203-9" style="display:inline-block;border:1px solid #777;border-radius:8px;padding:10px 14px;background:white;color:#111;font-weight:bold;text-decoration:none">🔄 עדכן גרסה</a><small id="appBuildLabel" style="display:block;width:100%;text-align:right;color:#555">גרסה 2026.12.03.9</small>
 <script>
 (function(){
  const link=document.getElementById('updateAppLink');
@@ -362,6 +362,11 @@ html,body{background:#f3f3f3!important;color:#111!important}
 </script>
             </div>
         </details>
+        <div id="freeSchedulePanel" hidden dir="rtl" style="margin:8px 4px;padding:12px;border:1px solid #94a3b8;border-radius:12px;background:white;color:#111">
+<label for="freeScheduleText" style="font-weight:bold">שיבוץ חופשי</label>
+<textarea id="freeScheduleText" rows="4" style="display:block;width:100%;box-sizing:border-box;border:1px solid #94a3b8;border-radius:8px;padding:8px;margin:8px 0;font-size:16px" placeholder="מודי עובד ביום שישי בשעות 8-20 וביום שבת 8-12, וזיאד עובד בשבת 12-20"></textarea>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" id="freeScheduleMic" style="border:1px solid #777;border-radius:8px;padding:8px">🎙️ הכתבה</button><button type="button" id="freeSchedulePreview" style="background:#ea580c;color:white;border-radius:8px;padding:8px 14px;font-weight:bold">בדוק ושבץ</button><button type="button" id="freeScheduleClose" style="padding:8px">סגור</button></div>
+<div id="freeScheduleStatus" role="status" style="white-space:pre-wrap;margin-top:8px;font-size:14px"></div></div>
         <!-- אזור הצילום המדויק -->
         <div id="captureArea">
             <div class="header-bar" id="headerBar">
@@ -1041,6 +1046,68 @@ html,body{background:#f3f3f3!important;color:#111!important}
  window.sendPersonalSchedule=function(){const url=makeLink();if(url)location.href='https://wa.me/?text='+encodeURIComponent('סידור עבודה שבועי - '+siteSelect.options[siteSelect.selectedIndex].text+'\n'+url)};
  window.copyPersonalSchedule=async function(){const url=makeLink();if(!url)return;const field=document.getElementById('personalLink');field.hidden=false;field.value=url;try{await navigator.clipboard.writeText(url);alert('הקישור הועתק')}catch(e){field.focus();field.select();}};
 })();
+</script>
+<script>
+
+(function(){
+function parseFreeSchedule(input,names){
+ const days=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+ const aliases=['א','ב','ג','ד','ה','ו','ש'];
+ const clean=x=>x.replace(/[\u0591-\u05c7]/g,'').trim();
+ const esc=x=>x.replace(/[.*+?^$(){}|[\]\\]/g,'\\</body>');
+ const lookup=new Map(names.filter(Boolean).map(n=>[clean(n),n]));
+ const namePattern=[...lookup.keys()].sort((a,b)=>b.length-a.length).map(esc).join('|')||'(?!)';
+ const pattern=new RegExp('(?<![\\u05d0-\\u05ea])(?:ו)?('+namePattern+')(?=$|[^\\u05d0-\\u05ea])|(?<![\\u05d0-\\u05ea])(?:ו?ב?(?:יום\\s*)?)('+days.join('|')+')(?=$|[^\\u05d0-\\u05ea])|(\\d{1,2})(?::([0-5]\\d))?\\s*(?:[-–—−]|עד)\\s*(\\d{1,2})(?::([0-5]\\d))?(?!\\d|:)','gu');
+ let person='',pending=[],out=[],issues=[];
+ for(const m of clean(input).matchAll(pattern)){
+   if(m[1]){if(pending.length)issues.push('חסרות שעות לפני '+m[1]);person=lookup.get(m[1]);pending=[];}
+   else if(m[2]){pending.push(days.indexOf(m[2]));}
+   else {const a=Number(m[3]),b=Number(m[5]);if(a>23||b>24||(b===24&&m[6]&&m[6]!=='00')||(a===b&&(m[4]||'00')===(m[6]||'00'))){issues.push('טווח שעות לא תקין: '+m[0]);pending=[];continue;}
+     if(!person||!pending.length){issues.push('חסר שם עובד או יום לפני '+m[0]);pending=[];continue;}
+     const hours=a+(m[4]&&m[4]!=='00'?':'+m[4]:'')+'-'+b+(m[6]&&m[6]!=='00'?':'+m[6]:'');
+     for(const day of pending)out.push({name:person,day,hours});pending=[];
+   }
+ }
+ if(pending.length)issues.push('חסרות שעות בסוף ההוראה');
+ if(!out.length)issues.push('לא זוהה שיבוץ. יש לציין שם עובד קיים, יום וטווח שעות.');
+ if(/פרט|חוץ|במקום|לא עובד|למחוק|לבטל|כל השבוע/.test(input))issues.push('הוראות חריגה או מחיקה אינן נתמכות כרגע');
+ const seen=new Set();for(const p of out){const k=p.name+'|'+p.day;if(seen.has(k))issues.push('שיבוץ כפול: '+p.name+' ביום '+days[p.day]);seen.add(k);}
+ return {out,issues};
+}
+ const el=id=>document.getElementById(id), panel=el('freeSchedulePanel'), field=el('freeScheduleText'), status=el('freeScheduleStatus'), toggle=el('freeScheduleToggle');
+ const days=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+ toggle.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();panel.hidden=!panel.hidden;toggle.setAttribute('aria-expanded',String(!panel.hidden));if(!panel.hidden)field.focus();});
+ el('freeScheduleClose').onclick=()=>{panel.hidden=true;toggle.setAttribute('aria-expanded','false');};
+ el('freeScheduleMic').onclick=()=>{
+   const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+   if(!Recognition){status.textContent='אפשר להשתמש במיקרופון של מקלדת האייפון להכתבה בעברית.';field.focus();return;}
+   try{const rec=new Recognition();rec.lang='he-IL';rec.interimResults=false;rec.onresult=e=>{field.value+=(field.value?' ':'')+e.results[0][0].transcript;};rec.onerror=()=>{status.textContent='ההכתבה לא זמינה. ניתן להשתמש במיקרופון של המקלדת.';};rec.start();}catch(e){status.textContent='אפשר להכתיב דרך המקלדת.';field.focus();}
+ };
+ el('freeSchedulePreview').onclick=()=>{
+   const parsed=parseFreeSchedule(field.value,employeeOptions);
+   if(parsed.issues.length){status.textContent=parsed.issues.join('\n');return;}
+   const site=siteSelect.value, rows=Array.from({length:7},(_,c)=>Array.from({length:pairCount},(_,i)=>({name:el('cell-'+(3+i*2)+'-'+c).value,hours:el('cell-'+(2+i*2)+'-'+c).value})));
+   const plan=[];let needed=pairCount;
+   for(const p of parsed.out){
+     if(JSON.parse(localStorage.getItem(site+'-closedDay-'+p.day)||'{"closed":false}').closed){status.textContent='יום '+days[p.day]+' סגור. לא בוצעו שינויים.';return;}
+     const col=rows[p.day];let i=col.findIndex(x=>x.name===p.name);
+     if(i<0)i=col.findIndex(x=>!x.name&&x.hours===p.hours);
+     if(i<0)i=col.findIndex(x=>!x.name&&!x.hours);
+     if(i<0)i=col.findIndex(x=>!x.name);
+     if(i<0){i=col.length;col.push({name:'',hours:''});}
+     const old=col[i];plan.push({...p,i,old:old.name?old.hours:''});col[i]={name:p.name,hours:p.hours};needed=Math.max(needed,i+1);
+   }
+   const preview=plan.map(p=>p.name+' | '+days[p.day]+' | '+p.hours+(p.old&&p.old!==p.hours?' (במקום '+p.old+')':'')).join('\n');
+   status.textContent=preview;
+   if(!window.confirm('שיבוץ בתחנת '+siteSelect.options[siteSelect.selectedIndex].text+':\n'+preview+'\n\nלאשר את השיבוץ?'))return;
+   for(const p of plan)if(!hourOptions.includes(p.hours))hourOptions.push(p.hours);
+   while(pairCount<needed){createPairAt(pairCount);pairCount++;}
+   saveLists();refreshAllDropdowns();
+   for(const p of plan){const h=el('cell-'+(2+p.i*2)+'-'+p.day),n=el('cell-'+(3+p.i*2)+'-'+p.day);h.value=p.hours;n.value=p.name;localStorage.setItem(site+'-'+h.id,p.hours);localStorage.setItem(site+'-'+n.id,p.name);}
+   validateRules();renderClosedDays();status.textContent='בוצעו '+plan.length+' שיבוצים בהצלחה:\n'+preview;
+ };
+})();
+
 </script>
 </body>
 </html>
