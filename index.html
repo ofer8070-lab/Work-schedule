@@ -343,21 +343,14 @@ html,body{background:#f3f3f3!important;color:#111!important}
 
 </style>
 <style>
-#fullScheduleView[hidden]{display:none!important}
-#fullScheduleView{position:fixed;inset:0;z-index:99999;background:#fff;color:#111;overflow:auto;box-sizing:border-box;padding:env(safe-area-inset-top,0px) 4px env(safe-area-inset-bottom,0px);direction:rtl;display:flex;flex-direction:column}
-#fullScheduleName{font-size:clamp(19px,5vw,30px);font-weight:800;text-align:center;padding:5px 0;margin:0;line-height:1.25}
-#fullScheduleTable{width:100%;max-width:960px;margin:0 auto;border-collapse:collapse;table-layout:fixed;flex:0 0 auto;height:auto}
-#fullScheduleTable th,#fullScheduleTable td{border:1px solid #999;text-align:center;overflow-wrap:anywhere;padding:4px 1px;line-height:1.15}
-#fullScheduleTable th{background:#222;color:white;font-size:clamp(11px,3.5vw,21px);height:34px}
-#fullScheduleTable td{font-weight:800;font-size:clamp(13px,4vw,25px)}
-#fullScheduleTable .fullHours td{font-size:clamp(12px,3.5vw,21px);color:#444;direction:ltr}
-#fullScheduleTable .fullNames td{border-bottom:2px solid #cbd5e1;padding:4px 2px 8px}
-#fullScheduleTable .full-name-badge{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;min-height:35px;padding:5px 1px;border:1px solid #94a3b8;border-radius:12px;background:#f1f5f9;color:#111;font-weight:800;font-size:clamp(12px,3.8vw,24px);overflow-wrap:anywhere;box-shadow:0 1px 2px #00000014}
-#fullScheduleTable .fullHours td{border-bottom:0}
-#fullScheduleTable .fullNames td{border-top:0}
-#fullScheduleName{padding:10px 0}
-#fullScheduleTable th{background:#273244}
-body.full-schedule-open{overflow:hidden!important}
+#fullScheduleName[hidden]{display:none!important}
+#fullScheduleName{font-size:clamp(19px,5vw,30px);font-weight:800;text-align:center;padding:6px 0;margin:0;line-height:1.25;color:#fff;cursor:pointer}
+body.full-schedule-open,html.full-schedule-open{background:#000!important}
+body.full-schedule-open #appUpgradeSettings,body.full-schedule-open #managementArea,body.full-schedule-open #headerBar{display:none!important}
+body.full-schedule-open #captureArea{background:transparent!important;box-shadow:none!important;border-radius:0;flex:0 0 auto}
+body.full-schedule-open #mainGrid{pointer-events:none}
+body.full-schedule-open #mainGrid .header-cell:not(.day-header){display:none!important}
+body.full-schedule-open #mainGrid .cell:not(.header-cell){grid-row:var(--full-row)!important}
 </style>
 </head>
 <body>
@@ -367,7 +360,7 @@ body.full-schedule-open{overflow:hidden!important}
             <summary style="cursor:pointer;font-weight:bold;padding:6px;list-style:none" aria-label="הגדרות">⚙️ הגדרות</summary>
             <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;padding:8px 0">
                 <a href="https://chatgpt.com/?q=%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%A9%D7%93%D7%A8%D7%92%20%D7%90%D7%AA%20%D7%90%D7%A4%D7%9C%D7%99%D7%A7%D7%A6%D7%99%D7%99%D7%AA%20%D7%A1%D7%99%D7%93%D7%95%D7%A8%20%D7%94%D7%A2%D7%91%D7%95%D7%93%D7%94%20%D7%A9%D7%9C%D7%99.%20%D7%9E%D7%90%D7%92%D7%A8%20GitHub%3A%20ofer8070-lab%2FWork-schedule.%20%D7%A7%D7%99%D7%A9%D7%95%D7%A8%3A%20https%3A%2F%2Fofer8070-lab.github.io%2FWork-schedule%2F%20.%20%D7%91%D7%93%D7%95%D7%A7%20%D7%90%D7%AA%20%D7%94%D7%A7%D7%95%D7%93%20%D7%94%D7%A2%D7%93%D7%9B%D7%A0%D7%99%20%D7%9C%D7%A4%D7%A0%D7%99%20%D7%91%D7%99%D7%A6%D7%95%D7%A2%20%D7%A9%D7%99%D7%A0%D7%95%D7%99%D7%99%D7%9D." target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#222;color:white;border-radius:8px;padding:10px 14px;text-decoration:none;font-weight:bold">שדרוג באמצעות ChatGPT</a>
-                <a id="updateAppLink" href="https://ofer8070-lab.github.io/Work-schedule/?refresh=20261203-12-compact" style="display:inline-block;border:1px solid #777;border-radius:8px;padding:10px 14px;background:white;color:#111;font-weight:bold;text-decoration:none">🔄 עדכן גרסה</a><small id="appBuildLabel" style="display:block;width:100%;text-align:right;color:#555">גרסה 2026.12.03.12</small>
+                <a id="updateAppLink" href="https://ofer8070-lab.github.io/Work-schedule/?refresh=20261203-13-original" style="display:inline-block;border:1px solid #777;border-radius:8px;padding:10px 14px;background:white;color:#111;font-weight:bold;text-decoration:none">🔄 עדכן גרסה</a><small id="appBuildLabel" style="display:block;width:100%;text-align:right;color:#555">גרסה 2026.12.03.13</small>
 <script>
 (function(){
  const link=document.getElementById('updateAppLink');
@@ -1059,34 +1052,21 @@ body.full-schedule-open{overflow:hidden!important}
  window.copyPersonalSchedule=async function(){const url=makeLink();if(!url)return;const field=document.getElementById('personalLink');field.hidden=false;field.value=url;try{await navigator.clipboard.writeText(url);alert('הקישור הועתק')}catch(e){field.focus();field.select();}};
 })();
 </script>
-<section id="fullScheduleView" hidden aria-label="תצוגת סידור עבודה במסך מלא"><h2 id="fullScheduleName" tabindex="0" role="button" aria-label="שם התחנה, לחץ לחזרה למסך הרגיל" title="לחץ לחזרה"></h2><table id="fullScheduleTable" aria-label="סידור שבועי"></table></section>
 <script>
 (function(){
- const view=document.getElementById('fullScheduleView'), title=document.getElementById('fullScheduleName'), table=document.getElementById('fullScheduleTable'), btn=document.getElementById('fullScheduleBtn');
- let previousOverflow='';
- function close(){view.hidden=true;document.body.classList.remove('full-schedule-open');document.documentElement.style.overflow=previousOverflow;btn.focus({preventScroll:true});}
+ const capture=document.getElementById('captureArea'), grid=document.getElementById('mainGrid'), btn=document.getElementById('fullScheduleBtn');
+ const title=document.createElement('h2');title.id='fullScheduleName';title.hidden=true;title.tabIndex=0;title.setAttribute('role','button');title.setAttribute('aria-label','שם התחנה, לחץ לחזרה למסך הרגיל');capture.prepend(title);
+ let savedScroll=0, previousInert=false;
+ function close(){if(title.hidden)return;title.hidden=true;document.body.classList.remove('full-schedule-open');document.documentElement.classList.remove('full-schedule-open');grid.inert=previousInert;window.scrollTo(0,savedScroll);btn.focus({preventScroll:true});}
  function open(){
+   savedScroll=window.scrollY;previousInert=grid.inert;
    title.textContent=siteSelect.options[siteSelect.selectedIndex].text;
-   table.replaceChildren();
-   const head=table.createTHead().insertRow();
-   const dayNames=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
-   for(const day of dayNames){const th=document.createElement('th');th.scope='col';th.textContent=day;head.appendChild(th);}
-   const body=table.createTBody();
-   const closed=dayNames.map((_,c)=>{try{return JSON.parse(localStorage.getItem(siteSelect.value+'-closedDay-'+c)||'{}').closed===true;}catch(e){return false;}});
-   for(let i=0;i<pairCount;i++){
-     const hr=body.insertRow(),nr=body.insertRow();hr.className='fullHours';nr.className='fullNames';
-     for(let c=0;c<7;c++){
-       const h=hr.insertCell(),n=nr.insertCell();
-       const name=document.getElementById('cell-'+(3+i*2)+'-'+c)?.value||'';
-       h.textContent=closed[c]?'':document.getElementById('cell-'+(2+i*2)+'-'+c)?.value||'';
-       if(closed[c]){n.textContent=i===0?'סגור':'';}else if(name){const badge=document.createElement('span');badge.className='full-name-badge';badge.textContent=name;const color=getEmployeeColor(name);if(color)badge.style.backgroundColor=color;n.appendChild(badge);}
-     }
-   }
-   previousOverflow=document.documentElement.style.overflow;document.documentElement.style.overflow='hidden';document.body.classList.add('full-schedule-open');view.hidden=false;view.scrollTop=0;
+   for(const cell of grid.querySelectorAll('.cell:not(.header-cell)')){const row=parseInt(cell.style.gridRow,10);if(Number.isFinite(row))cell.style.setProperty('--full-row',String(row-1));}
+   grid.inert=true;title.hidden=false;document.body.classList.add('full-schedule-open');document.documentElement.classList.add('full-schedule-open');window.scrollTo(0,0);
  }
  btn.addEventListener('click',open);title.addEventListener('click',close);
  title.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();close();}});
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!view.hidden)close();});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
 })();
 </script>
 </body>
