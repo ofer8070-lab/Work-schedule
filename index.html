@@ -351,7 +351,12 @@ html,body{background:#f3f3f3!important;color:#111!important}
 #fullScheduleTable th{background:#222;color:white;font-size:clamp(11px,3.5vw,21px);height:34px}
 #fullScheduleTable td{font-weight:800;font-size:clamp(13px,4vw,25px)}
 #fullScheduleTable .fullHours td{font-size:clamp(12px,3.5vw,21px);color:#444;direction:ltr}
-#fullScheduleTable .fullNames td{border-bottom:3px solid #777}
+#fullScheduleTable .fullNames td{border-bottom:2px solid #cbd5e1;padding:4px 2px 8px}
+#fullScheduleTable .full-name-badge{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;min-height:35px;padding:5px 1px;border:1px solid #94a3b8;border-radius:12px;background:#f1f5f9;color:#111;font-weight:800;font-size:clamp(12px,3.8vw,24px);overflow-wrap:anywhere;box-shadow:0 1px 2px #00000014}
+#fullScheduleTable .fullHours td{border-bottom:0}
+#fullScheduleTable .fullNames td{border-top:0}
+#fullScheduleName{padding:10px 0}
+#fullScheduleTable th{background:#273244}
 body.full-schedule-open{overflow:hidden!important}
 </style>
 </head>
@@ -362,7 +367,7 @@ body.full-schedule-open{overflow:hidden!important}
             <summary style="cursor:pointer;font-weight:bold;padding:6px;list-style:none" aria-label="הגדרות">⚙️ הגדרות</summary>
             <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;padding:8px 0">
                 <a href="https://chatgpt.com/?q=%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%A9%D7%93%D7%A8%D7%92%20%D7%90%D7%AA%20%D7%90%D7%A4%D7%9C%D7%99%D7%A7%D7%A6%D7%99%D7%99%D7%AA%20%D7%A1%D7%99%D7%93%D7%95%D7%A8%20%D7%94%D7%A2%D7%91%D7%95%D7%93%D7%94%20%D7%A9%D7%9C%D7%99.%20%D7%9E%D7%90%D7%92%D7%A8%20GitHub%3A%20ofer8070-lab%2FWork-schedule.%20%D7%A7%D7%99%D7%A9%D7%95%D7%A8%3A%20https%3A%2F%2Fofer8070-lab.github.io%2FWork-schedule%2F%20.%20%D7%91%D7%93%D7%95%D7%A7%20%D7%90%D7%AA%20%D7%94%D7%A7%D7%95%D7%93%20%D7%94%D7%A2%D7%93%D7%9B%D7%A0%D7%99%20%D7%9C%D7%A4%D7%A0%D7%99%20%D7%91%D7%99%D7%A6%D7%95%D7%A2%20%D7%A9%D7%99%D7%A0%D7%95%D7%99%D7%99%D7%9D." target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#222;color:white;border-radius:8px;padding:10px 14px;text-decoration:none;font-weight:bold">שדרוג באמצעות ChatGPT</a>
-                <a id="updateAppLink" href="https://ofer8070-lab.github.io/Work-schedule/?refresh=20261203-10-full" style="display:inline-block;border:1px solid #777;border-radius:8px;padding:10px 14px;background:white;color:#111;font-weight:bold;text-decoration:none">🔄 עדכן גרסה</a><small id="appBuildLabel" style="display:block;width:100%;text-align:right;color:#555">גרסה 2026.12.03.10</small>
+                <a id="updateAppLink" href="https://ofer8070-lab.github.io/Work-schedule/?refresh=20261203-11-rounded" style="display:inline-block;border:1px solid #777;border-radius:8px;padding:10px 14px;background:white;color:#111;font-weight:bold;text-decoration:none">🔄 עדכן גרסה</a><small id="appBuildLabel" style="display:block;width:100%;text-align:right;color:#555">גרסה 2026.12.03.11</small>
 <script>
 (function(){
  const link=document.getElementById('updateAppLink');
@@ -1074,8 +1079,7 @@ body.full-schedule-open{overflow:hidden!important}
        const h=hr.insertCell(),n=nr.insertCell();
        const name=document.getElementById('cell-'+(3+i*2)+'-'+c)?.value||'';
        h.textContent=closed[c]?'':document.getElementById('cell-'+(2+i*2)+'-'+c)?.value||'';
-       n.textContent=closed[c]?(i===0?'סגור':''):name;
-       if(!closed[c]&&name){const color=getEmployeeColor(name);if(color)n.style.backgroundColor=color;}
+       if(closed[c]){n.textContent=i===0?'סגור':'';}else if(name){const badge=document.createElement('span');badge.className='full-name-badge';badge.textContent=name;const color=getEmployeeColor(name);if(color)badge.style.backgroundColor=color;n.appendChild(badge);}
      }
    }
    previousOverflow=document.documentElement.style.overflow;document.documentElement.style.overflow='hidden';document.body.classList.add('full-schedule-open');view.hidden=false;view.scrollTop=0;
