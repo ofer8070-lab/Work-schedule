@@ -346,7 +346,7 @@ html,body{background:#f3f3f3!important;color:#111!important}
 #fullScheduleView[hidden]{display:none!important}
 #fullScheduleView{position:fixed;inset:0;z-index:99999;background:#fff;color:#111;overflow:auto;box-sizing:border-box;padding:env(safe-area-inset-top,0px) 4px env(safe-area-inset-bottom,0px);direction:rtl;display:flex;flex-direction:column}
 #fullScheduleName{font-size:clamp(19px,5vw,30px);font-weight:800;text-align:center;padding:5px 0;margin:0;line-height:1.25}
-#fullScheduleTable{width:100%;border-collapse:collapse;table-layout:fixed;flex:1}
+#fullScheduleTable{width:100%;max-width:960px;margin:0 auto;border-collapse:collapse;table-layout:fixed;flex:0 0 auto;height:auto}
 #fullScheduleTable th,#fullScheduleTable td{border:1px solid #999;text-align:center;overflow-wrap:anywhere;padding:4px 1px;line-height:1.15}
 #fullScheduleTable th{background:#222;color:white;font-size:clamp(11px,3.5vw,21px);height:34px}
 #fullScheduleTable td{font-weight:800;font-size:clamp(13px,4vw,25px)}
@@ -367,7 +367,7 @@ body.full-schedule-open{overflow:hidden!important}
             <summary style="cursor:pointer;font-weight:bold;padding:6px;list-style:none" aria-label="הגדרות">⚙️ הגדרות</summary>
             <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;padding:8px 0">
                 <a href="https://chatgpt.com/?q=%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%A9%D7%93%D7%A8%D7%92%20%D7%90%D7%AA%20%D7%90%D7%A4%D7%9C%D7%99%D7%A7%D7%A6%D7%99%D7%99%D7%AA%20%D7%A1%D7%99%D7%93%D7%95%D7%A8%20%D7%94%D7%A2%D7%91%D7%95%D7%93%D7%94%20%D7%A9%D7%9C%D7%99.%20%D7%9E%D7%90%D7%92%D7%A8%20GitHub%3A%20ofer8070-lab%2FWork-schedule.%20%D7%A7%D7%99%D7%A9%D7%95%D7%A8%3A%20https%3A%2F%2Fofer8070-lab.github.io%2FWork-schedule%2F%20.%20%D7%91%D7%93%D7%95%D7%A7%20%D7%90%D7%AA%20%D7%94%D7%A7%D7%95%D7%93%20%D7%94%D7%A2%D7%93%D7%9B%D7%A0%D7%99%20%D7%9C%D7%A4%D7%A0%D7%99%20%D7%91%D7%99%D7%A6%D7%95%D7%A2%20%D7%A9%D7%99%D7%A0%D7%95%D7%99%D7%99%D7%9D." target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#222;color:white;border-radius:8px;padding:10px 14px;text-decoration:none;font-weight:bold">שדרוג באמצעות ChatGPT</a>
-                <a id="updateAppLink" href="https://ofer8070-lab.github.io/Work-schedule/?refresh=20261203-11-rounded" style="display:inline-block;border:1px solid #777;border-radius:8px;padding:10px 14px;background:white;color:#111;font-weight:bold;text-decoration:none">🔄 עדכן גרסה</a><small id="appBuildLabel" style="display:block;width:100%;text-align:right;color:#555">גרסה 2026.12.03.11</small>
+                <a id="updateAppLink" href="https://ofer8070-lab.github.io/Work-schedule/?refresh=20261203-12-compact" style="display:inline-block;border:1px solid #777;border-radius:8px;padding:10px 14px;background:white;color:#111;font-weight:bold;text-decoration:none">🔄 עדכן גרסה</a><small id="appBuildLabel" style="display:block;width:100%;text-align:right;color:#555">גרסה 2026.12.03.12</small>
 <script>
 (function(){
  const link=document.getElementById('updateAppLink');
