@@ -351,16 +351,26 @@ body.full-schedule-open #captureArea{background:transparent!important;box-shadow
 body.full-schedule-open #mainGrid{pointer-events:none}
 body.full-schedule-open #mainGrid .header-cell:not(.day-header){display:none!important}
 body.full-schedule-open #mainGrid .cell:not(.header-cell){grid-row:var(--full-row)!important}
+
+#managerModeBtn{border:1px solid #555;border-radius:8px;background:#fff;color:#111;padding:7px 12px;font-weight:800;cursor:pointer}
+#managerModeBtn[aria-pressed="true"]{background:#222;color:#fff}
+.manager-topbar{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.manager-employee{display:none}
+body.manager-mode .cell .employee-select{display:none}
+body.manager-mode .cell .manager-employee{display:block;width:calc(100% - 4px);margin:2px;min-height:32px;border:1px solid #999;border-radius:8px;background:#fff;color:#111;font-family:Arial,sans-serif;font-size:clamp(14px,4vw,22px);font-weight:800;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
+body.manager-mode .cell .manager-employee[aria-pressed="true"]{background:#ffddb5;border-color:#e8a35c}
+body.manager-mode .cell.rule-error .manager-employee{border:2px solid #dc2626}
+body.full-schedule-open .manager-topbar{display:none}
 </style>
 </head>
 <body>
 
     <div class="app-container" id="appContainer">
-        <details id="appUpgradeSettings" dir="rtl" style="margin:6px 4px;text-align:left;color:#111">
+        <div class="manager-topbar"><button type="button" id="managerModeBtn" aria-pressed="false">מנהל</button><details id="appUpgradeSettings" dir="rtl" style="margin:6px 4px;text-align:left;color:#111">
             <summary style="cursor:pointer;font-weight:bold;padding:6px;list-style:none" aria-label="הגדרות">⚙️ הגדרות</summary>
             <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;padding:8px 0">
                 <a href="https://chatgpt.com/?q=%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%A9%D7%93%D7%A8%D7%92%20%D7%90%D7%AA%20%D7%90%D7%A4%D7%9C%D7%99%D7%A7%D7%A6%D7%99%D7%99%D7%AA%20%D7%A1%D7%99%D7%93%D7%95%D7%A8%20%D7%94%D7%A2%D7%91%D7%95%D7%93%D7%94%20%D7%A9%D7%9C%D7%99.%20%D7%9E%D7%90%D7%92%D7%A8%20GitHub%3A%20ofer8070-lab%2FWork-schedule.%20%D7%A7%D7%99%D7%A9%D7%95%D7%A8%3A%20https%3A%2F%2Fofer8070-lab.github.io%2FWork-schedule%2F%20.%20%D7%91%D7%93%D7%95%D7%A7%20%D7%90%D7%AA%20%D7%94%D7%A7%D7%95%D7%93%20%D7%94%D7%A2%D7%93%D7%9B%D7%A0%D7%99%20%D7%9C%D7%A4%D7%A0%D7%99%20%D7%91%D7%99%D7%A6%D7%95%D7%A2%20%D7%A9%D7%99%D7%A0%D7%95%D7%99%D7%99%D7%9D." target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#222;color:white;border-radius:8px;padding:10px 14px;text-decoration:none;font-weight:bold">שדרוג באמצעות ChatGPT</a>
-                <a id="updateAppLink" href="https://ofer8070-lab.github.io/Work-schedule/?refresh=20261203-13-original" style="display:inline-block;border:1px solid #777;border-radius:8px;padding:10px 14px;background:white;color:#111;font-weight:bold;text-decoration:none">🔄 עדכן גרסה</a><small id="appBuildLabel" style="display:block;width:100%;text-align:right;color:#555">גרסה 2026.12.03.13</small>
+                <a id="updateAppLink" href="https://ofer8070-lab.github.io/Work-schedule/?refresh=20261204-14-manager" style="display:inline-block;border:1px solid #777;border-radius:8px;padding:10px 14px;background:white;color:#111;font-weight:bold;text-decoration:none">🔄 עדכן גרסה</a><small id="appBuildLabel" style="display:block;width:100%;text-align:right;color:#555">גרסה 2026.12.04.14</small>
 <script>
 (function(){
  const link=document.getElementById('updateAppLink');
@@ -371,7 +381,7 @@ body.full-schedule-open #mainGrid .cell:not(.header-cell){grid-row:var(--full-ro
 })();
 </script>
             </div>
-        </details>
+        </details></div>
         <!-- אזור הצילום המדויק -->
         <div id="captureArea">
             <div class="header-bar" id="headerBar">
@@ -444,6 +454,24 @@ body.full-schedule-open #mainGrid .cell:not(.header-cell){grid-row:var(--full-ro
 
     <script>
         const grid = document.getElementById('mainGrid');
+        const managerModeBtn = document.getElementById('managerModeBtn');
+        let managerMode = false;
+        let managerSelected = '';
+        function refreshManagerNames() {
+            grid.querySelectorAll('.manager-employee').forEach(button => {
+                const name = button.parentElement.querySelector('.employee-select').value;
+                button.textContent = name || '';
+                button.disabled = !name;
+                button.setAttribute('aria-pressed', String(Boolean(name && name === managerSelected)));
+            });
+        }
+        managerModeBtn.addEventListener('click', () => {
+            managerMode = !managerMode;
+            managerSelected = '';
+            document.body.classList.toggle('manager-mode', managerMode);
+            managerModeBtn.setAttribute('aria-pressed', String(managerMode));
+            refreshManagerNames();
+        });
         const siteSelect = document.getElementById('siteSelect');
         const headerBar = document.getElementById('headerBar');
         const brandLabel = document.getElementById('brandLabel');
@@ -652,6 +680,7 @@ body.full-schedule-open #mainGrid .cell:not(.header-cell){grid-row:var(--full-ro
                     }
                 }
             }
+            refreshManagerNames();
         }
 
         function refreshAllDropdowns() {
@@ -734,7 +763,7 @@ body.full-schedule-open #mainGrid .cell:not(.header-cell){grid-row:var(--full-ro
                 timer = null;
             };
             cell.addEventListener('pointerdown', (event) => {
-                if (event.pointerType === 'mouse' && event.button !== 0) return;
+                if (managerMode || (event.pointerType === 'mouse' && event.button !== 0)) return;
                 cancel();
                 fired = false;
                 startX = event.clientX;
@@ -812,6 +841,18 @@ body.full-schedule-open #mainGrid .cell:not(.header-cell){grid-row:var(--full-ro
                     select.oncontextmenu = (e) => { e.preventDefault(); copyForward(r, colIdx, e.target.value); };
 
                     cell.appendChild(select);
+                    if (isEmployeeRow) {
+                        const button = document.createElement("button");
+                        button.type = "button";
+                        button.className = "manager-employee";
+                        button.setAttribute("aria-pressed", "false");
+                        button.addEventListener("click", () => {
+                            if (!managerMode || !select.value) return;
+                            managerSelected = managerSelected === select.value ? "" : select.value;
+                            refreshManagerNames();
+                        });
+                        cell.appendChild(button);
+                    }
                     if (colIdx === 0) enableSundayLongPress(cell, r);
                     grid.appendChild(cell);
                 }
@@ -1028,7 +1069,7 @@ body.full-schedule-open #mainGrid .cell:not(.header-cell){grid-row:var(--full-ro
 
         initGrid();
         refreshAllDropdowns();
-        siteSelect.onchange = () => { localStorage.setItem('selected-site', siteSelect.value); loadSiteData(); };
+        siteSelect.onchange = () => { managerSelected = ''; localStorage.setItem('selected-site', siteSelect.value); loadSiteData(); };
         
         
         const lastS = localStorage.getItem('selected-site') || 'grapes';
