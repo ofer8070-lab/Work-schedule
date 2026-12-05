@@ -361,16 +361,23 @@ body.manager-mode .cell .manager-employee{display:block;width:calc(100% - 4px);m
 body.manager-mode .cell .manager-employee[aria-pressed="true"]{background:#ffddb5;border-color:#e8a35c}
 body.manager-mode .cell.rule-error .manager-employee{border:2px solid #dc2626}
 body.full-schedule-open .manager-topbar{display:none}
+#scheduleScreen{display:flex;flex-direction:column;align-items:center;width:100%;flex-shrink:0;min-height:calc(100vh - 8px);min-height:calc(100dvh - 8px)}
+#scheduleScreen > *{flex-shrink:0}
+#managementArea{flex-shrink:0}
+body.full-schedule-open #scheduleScreen,body.preview-active #scheduleScreen{min-height:0}
+@media print{#scheduleScreen{min-height:0}}
+
 </style>
 </head>
 <body>
 
     <div class="app-container" id="appContainer">
+        <div id="scheduleScreen">
         <div class="manager-topbar"><button type="button" id="managerModeBtn" aria-pressed="false">מנהל</button><details id="appUpgradeSettings" dir="rtl" style="margin:6px 4px;text-align:left;color:#111">
             <summary style="cursor:pointer;font-weight:bold;padding:6px;list-style:none" aria-label="הגדרות">⚙️ הגדרות</summary>
             <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;padding:8px 0">
                 <a href="https://chatgpt.com/?q=%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%A9%D7%93%D7%A8%D7%92%20%D7%90%D7%AA%20%D7%90%D7%A4%D7%9C%D7%99%D7%A7%D7%A6%D7%99%D7%99%D7%AA%20%D7%A1%D7%99%D7%93%D7%95%D7%A8%20%D7%94%D7%A2%D7%91%D7%95%D7%93%D7%94%20%D7%A9%D7%9C%D7%99.%20%D7%9E%D7%90%D7%92%D7%A8%20GitHub%3A%20ofer8070-lab%2FWork-schedule.%20%D7%A7%D7%99%D7%A9%D7%95%D7%A8%3A%20https%3A%2F%2Fofer8070-lab.github.io%2FWork-schedule%2F%20.%20%D7%91%D7%93%D7%95%D7%A7%20%D7%90%D7%AA%20%D7%94%D7%A7%D7%95%D7%93%20%D7%94%D7%A2%D7%93%D7%9B%D7%A0%D7%99%20%D7%9C%D7%A4%D7%A0%D7%99%20%D7%91%D7%99%D7%A6%D7%95%D7%A2%20%D7%A9%D7%99%D7%A0%D7%95%D7%99%D7%99%D7%9D." target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#222;color:white;border-radius:8px;padding:10px 14px;text-decoration:none;font-weight:bold">שדרוג באמצעות ChatGPT</a>
-                <a id="updateAppLink" href="https://ofer8070-lab.github.io/Work-schedule/?refresh=20261204-14-manager" style="display:inline-block;border:1px solid #777;border-radius:8px;padding:10px 14px;background:white;color:#111;font-weight:bold;text-decoration:none">🔄 עדכן גרסה</a><small id="appBuildLabel" style="display:block;width:100%;text-align:right;color:#555">גרסה 2026.12.04.14</small>
+                <a id="updateAppLink" href="https://ofer8070-lab.github.io/Work-schedule/?refresh=20261205-15-scroll" style="display:inline-block;border:1px solid #777;border-radius:8px;padding:10px 14px;background:white;color:#111;font-weight:bold;text-decoration:none">🔄 עדכן גרסה</a><small id="appBuildLabel" style="display:block;width:100%;text-align:right;color:#555">גרסה 2026.12.05.15</small>
 <script>
 (function(){
  const link=document.getElementById('updateAppLink');
@@ -419,6 +426,8 @@ body.full-schedule-open .manager-topbar{display:none}
 
             </div>
         </div>
+
+        </div><!-- scheduleScreen -->
 
         <!-- אזור הניהול -->
         <div class="management-area" id="managementArea">
