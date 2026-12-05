@@ -361,11 +361,14 @@ body.manager-mode .cell .manager-employee{display:block;width:calc(100% - 4px);m
 body.manager-mode .cell .manager-employee[aria-pressed="true"]{background:#ffddb5;border-color:#e8a35c}
 body.manager-mode .cell.rule-error .manager-employee{border:2px solid #dc2626}
 body.full-schedule-open .manager-topbar{display:none}
-#scheduleScreen{display:flex;flex-direction:column;align-items:center;width:100%;flex-shrink:0;min-height:calc(100vh - 8px);min-height:calc(100dvh - 8px)}
+#scheduleScreen{display:flex;flex-direction:column;align-items:center;width:100%;flex-shrink:0}
 #scheduleScreen > *{flex-shrink:0}
 #managementArea{flex-shrink:0}
-body.full-schedule-open #scheduleScreen,body.preview-active #scheduleScreen{min-height:0}
-@media print{#scheduleScreen{min-height:0}}
+#managementArea[hidden]{display:none!important}
+#managementToggle{margin-top:10px;background:#fff;border:1px solid #777;border-radius:10px;padding:5px 18px;font-size:24px;line-height:1.4;cursor:pointer}
+#managementToggle[aria-expanded="true"]{background:#ddd}
+body.full-schedule-open #managementToggle,body.preview-active #managementToggle{display:none!important}
+@media print{#managementToggle{display:none!important}}
 
 </style>
 </head>
@@ -377,7 +380,7 @@ body.full-schedule-open #scheduleScreen,body.preview-active #scheduleScreen{min-
             <summary style="cursor:pointer;font-weight:bold;padding:6px;list-style:none" aria-label="הגדרות">⚙️ הגדרות</summary>
             <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;padding:8px 0">
                 <a href="https://chatgpt.com/?q=%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%A9%D7%93%D7%A8%D7%92%20%D7%90%D7%AA%20%D7%90%D7%A4%D7%9C%D7%99%D7%A7%D7%A6%D7%99%D7%99%D7%AA%20%D7%A1%D7%99%D7%93%D7%95%D7%A8%20%D7%94%D7%A2%D7%91%D7%95%D7%93%D7%94%20%D7%A9%D7%9C%D7%99.%20%D7%9E%D7%90%D7%92%D7%A8%20GitHub%3A%20ofer8070-lab%2FWork-schedule.%20%D7%A7%D7%99%D7%A9%D7%95%D7%A8%3A%20https%3A%2F%2Fofer8070-lab.github.io%2FWork-schedule%2F%20.%20%D7%91%D7%93%D7%95%D7%A7%20%D7%90%D7%AA%20%D7%94%D7%A7%D7%95%D7%93%20%D7%94%D7%A2%D7%93%D7%9B%D7%A0%D7%99%20%D7%9C%D7%A4%D7%A0%D7%99%20%D7%91%D7%99%D7%A6%D7%95%D7%A2%20%D7%A9%D7%99%D7%A0%D7%95%D7%99%D7%99%D7%9D." target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#222;color:white;border-radius:8px;padding:10px 14px;text-decoration:none;font-weight:bold">שדרוג באמצעות ChatGPT</a>
-                <a id="updateAppLink" href="https://ofer8070-lab.github.io/Work-schedule/?refresh=20261205-15-scroll" style="display:inline-block;border:1px solid #777;border-radius:8px;padding:10px 14px;background:white;color:#111;font-weight:bold;text-decoration:none">🔄 עדכן גרסה</a><small id="appBuildLabel" style="display:block;width:100%;text-align:right;color:#555">גרסה 2026.12.05.15</small>
+                <a id="updateAppLink" href="https://ofer8070-lab.github.io/Work-schedule/?refresh=20261205-16-edit" style="display:inline-block;border:1px solid #777;border-radius:8px;padding:10px 14px;background:white;color:#111;font-weight:bold;text-decoration:none">🔄 עדכן גרסה</a><small id="appBuildLabel" style="display:block;width:100%;text-align:right;color:#555">גרסה 2026.12.05.16</small>
 <script>
 (function(){
  const link=document.getElementById('updateAppLink');
@@ -429,8 +432,10 @@ body.full-schedule-open #scheduleScreen,body.preview-active #scheduleScreen{min-
 
         </div><!-- scheduleScreen -->
 
+        <button type="button" id="managementToggle" aria-expanded="false" aria-controls="managementArea" aria-label="פתיחה או סגירה של כלי העריכה">✍️</button>
+
         <!-- אזור הניהול -->
-        <div class="management-area" id="managementArea">
+        <div class="management-area" id="managementArea" hidden>
             <div class="management-row">
                 <div id="autoCopyContainer" class="manage-box">
                     <label class="flex items-center gap-3 cursor-pointer w-full justify-center">
@@ -492,6 +497,13 @@ body.full-schedule-open #scheduleScreen,body.preview-active #scheduleScreen{min-
         const autoCopyContainer = document.getElementById('autoCopyContainer');
         const autoCopyText = document.getElementById('autoCopyText');
         const managementArea = document.getElementById('managementArea');
+        const managementToggle = document.getElementById('managementToggle');
+        managementToggle.addEventListener('click', () => {
+            const opening = managementArea.hidden;
+            managementArea.hidden = !opening;
+            managementToggle.setAttribute('aria-expanded', String(opening));
+            if (opening) managementArea.scrollIntoView({block:'nearest',behavior:'smooth'});
+        });
 
         let employeeOptions = JSON.parse(localStorage.getItem('global-employees')) || ["", "שאהר", "זיאד", "ענתר", "סופיאן", "נביל", "עסב", "אחמד", "קווידר", "מודי"];
         
