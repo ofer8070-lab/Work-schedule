@@ -349,9 +349,6 @@ body.full-schedule-open,html.full-schedule-open{background:#000!important}
 body.full-schedule-open #appUpgradeSettings,body.full-schedule-open #managementArea,body.full-schedule-open #headerBar{display:none!important}
 body.full-schedule-open #captureArea{background:transparent!important;box-shadow:none!important;border-radius:0;flex:0 0 auto}
 body.full-schedule-open #mainGrid{pointer-events:none}
-body.full-schedule-open #mainGrid .header-cell:not(.day-header){display:none!important}
-body.full-schedule-open #mainGrid .cell:not(.header-cell){grid-row:var(--full-row)!important}
-body.full-schedule-open #mainGrid .closed-overlay{grid-row:var(--full-overlay-row)!important}
 #fullScheduleSaveControls[hidden],#fullScheduleSaveControls [hidden]{display:none!important}
 
 #managerModeBtn{border:1px solid #555;border-radius:8px;background:#fff;color:#111;padding:7px 12px;font-weight:800;cursor:pointer}
@@ -382,7 +379,7 @@ body.full-schedule-open #managementToggle,body.preview-active #managementToggle{
             <summary style="cursor:pointer;font-weight:bold;padding:6px;list-style:none" aria-label="הגדרות">⚙️ הגדרות</summary>
             <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;padding:8px 0">
                 <a href="https://chatgpt.com/?q=%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%A9%D7%93%D7%A8%D7%92%20%D7%90%D7%AA%20%D7%90%D7%A4%D7%9C%D7%99%D7%A7%D7%A6%D7%99%D7%99%D7%AA%20%D7%A1%D7%99%D7%93%D7%95%D7%A8%20%D7%94%D7%A2%D7%91%D7%95%D7%93%D7%94%20%D7%A9%D7%9C%D7%99.%20%D7%9E%D7%90%D7%92%D7%A8%20GitHub%3A%20ofer8070-lab%2FWork-schedule.%20%D7%A7%D7%99%D7%A9%D7%95%D7%A8%3A%20https%3A%2F%2Fofer8070-lab.github.io%2FWork-schedule%2F%20.%20%D7%91%D7%93%D7%95%D7%A7%20%D7%90%D7%AA%20%D7%94%D7%A7%D7%95%D7%93%20%D7%94%D7%A2%D7%93%D7%9B%D7%A0%D7%99%20%D7%9C%D7%A4%D7%A0%D7%99%20%D7%91%D7%99%D7%A6%D7%95%D7%A2%20%D7%A9%D7%99%D7%A0%D7%95%D7%99%D7%99%D7%9D." target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#222;color:white;border-radius:8px;padding:10px 14px;text-decoration:none;font-weight:bold">שדרוג באמצעות ChatGPT</a>
-                <a id="updateAppLink" href="https://ofer8070-lab.github.io/Work-schedule/?refresh=20261220-17-photo" style="display:inline-block;border:1px solid #777;border-radius:8px;padding:10px 14px;background:white;color:#111;font-weight:bold;text-decoration:none">🔄 עדכן גרסה</a><small id="appBuildLabel" style="display:block;width:100%;text-align:right;color:#555">גרסה 2026.12.20.17</small>
+                <a id="updateAppLink" href="https://ofer8070-lab.github.io/Work-schedule/?refresh=20261225-18-dates" style="display:inline-block;border:1px solid #777;border-radius:8px;padding:10px 14px;background:white;color:#111;font-weight:bold;text-decoration:none">🔄 עדכן גרסה</a><small id="appBuildLabel" style="display:block;width:100%;text-align:right;color:#555">גרסה 2026.12.25.18</small>
 <script>
 (function(){
  const link=document.getElementById('updateAppLink');
@@ -1168,8 +1165,6 @@ body.full-schedule-open #managementToggle,body.preview-active #managementToggle{
    resetImage();savedScroll=window.scrollY;previousInert=grid.inert;
    const siteName=siteSelect.options[siteSelect.selectedIndex].text;
    title.textContent=siteName;
-   for(const cell of grid.querySelectorAll('.cell:not(.header-cell)')){const row=parseInt(cell.style.gridRow,10);if(Number.isFinite(row))cell.style.setProperty('--full-row',String(row-1));}
-   for(const overlay of grid.querySelectorAll('.closed-overlay')){overlay.style.setProperty('--full-overlay-row','2 / '+(2+pairCount*2));}
    grid.inert=true;title.hidden=false;document.body.classList.add('full-schedule-open');document.documentElement.classList.add('full-schedule-open');window.scrollTo(0,0);
    controls.hidden=false;status.textContent='מכין תמונה…';
    try{
