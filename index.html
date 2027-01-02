@@ -6,6 +6,29 @@
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=1">
     <meta name="apple-mobile-web-app-title" content="סידור">
     <title>סידור עבודה - דור אלון</title>
+    <script>
+    // Import contact details only on the manager's device. The fragment never goes to the server.
+    (function(){
+      const hash=location.hash;
+      if(!hash.startsWith('#contacts='))return;
+      history.replaceState(null,'',location.pathname+location.search);
+      try{
+        const payload=JSON.parse(decodeURIComponent(hash.slice(10)));
+        if(!['grapes','mandelbaum'].includes(payload.site)||!Array.isArray(payload.contacts)||payload.contacts.length>100)throw Error('invalid');
+        const key='schedule-contacts-v1-'+payload.site;
+        let list=JSON.parse(localStorage.getItem(key)||'[]');
+        if(!Array.isArray(list))list=[];
+        for(const item of payload.contacts){
+          const name=typeof item.name==='string'?item.name.trim().slice(0,80):'';
+          const phone=typeof item.phone==='string'?item.phone.replace(/\D/g,''):'';
+          if(name&&/^[1-9]\d{7,14}$/.test(phone)&&!list.some(c=>c.phone===phone))list.push({name,phone});
+        }
+        localStorage.setItem(key,JSON.stringify(list));
+        localStorage.setItem('selected-site',payload.site);
+        window.scheduleContactImportStatus='רשימת העובדים נוספה למכשיר זה';
+      }catch(e){window.scheduleContactImportStatus='לא ניתן לייבא את רשימת העובדים. אפשר להוסיף ידנית.'}
+    })();
+    </script>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <style>
@@ -381,6 +404,20 @@ body.full-schedule-open #weeklyNotePreview{color:#ff5252}
 #weeklyNotePreview [hidden]{display:none!important}
 body.full-schedule-open #weeklyNotes:not(.has-note),body.preview-active #weeklyNotes:not(.has-note){display:none}
 @media print{#weeklyNoteEditor{display:none!important}#weeklyNotePreview{display:block}#weeklyNotes:not(.has-note){display:none}}
+#scheduleContacts{width:100%;max-width:960px;box-sizing:border-box;background:white;color:#111;border:1px solid #d0d5db;border-radius:12px;padding:12px;margin:14px 0;flex-shrink:0}
+#scheduleContacts h2{font-size:20px;text-align:center;font-weight:800;margin:0 0 8px}
+#scheduleContacts .contact-row{display:grid;grid-template-columns:minmax(75px,1fr) minmax(100px,1fr) auto auto;align-items:center;gap:5px;padding:7px 0;border-bottom:1px solid #e5e7eb}
+#scheduleContacts .contact-row input,#scheduleContacts .contact-form input{width:100%;min-width:0;color:#111;background:white;border:1px solid #cbd5e1;border-radius:6px;padding:8px 5px;font-size:16px;box-sizing:border-box}
+#scheduleContacts button{border:1px solid #64748b;border-radius:8px;padding:8px;font-weight:700;color:#111;background:white;cursor:pointer}
+#scheduleContacts button.contact-send,#scheduleContacts button.contact-primary{background:#15803d;color:white;border-color:#15803d}
+#scheduleContacts button:disabled{opacity:.45;cursor:default}
+#scheduleContacts .contact-form{display:grid;grid-template-columns:1fr 1fr auto;gap:5px;margin:8px 0}
+#scheduleContacts .contact-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:10px}
+#scheduleContacts .contact-hint{font-size:14px;color:#475569;text-align:center;margin:6px 0}
+#scheduleContacts .contact-status{color:#166534;text-align:center;font-weight:bold;font-size:14px;overflow-wrap:anywhere}
+body.full-schedule-open #scheduleContacts,body.preview-active #scheduleContacts{display:none!important}
+@media print{#scheduleContacts{display:none!important}}
+@media(max-width:400px){#scheduleContacts{padding:8px}#scheduleContacts .contact-row{grid-template-columns:minmax(70px,1fr) minmax(100px,1.1fr) auto auto;gap:4px}#scheduleContacts button{padding:7px 5px;font-size:14px}}
 
 </style>
 </head>
@@ -392,7 +429,7 @@ body.full-schedule-open #weeklyNotes:not(.has-note),body.preview-active #weeklyN
             <summary style="cursor:pointer;font-weight:bold;padding:6px;list-style:none" aria-label="הגדרות">⚙️ הגדרות</summary>
             <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;padding:8px 0">
                 <a href="https://chatgpt.com/?q=%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%A9%D7%93%D7%A8%D7%92%20%D7%90%D7%AA%20%D7%90%D7%A4%D7%9C%D7%99%D7%A7%D7%A6%D7%99%D7%99%D7%AA%20%D7%A1%D7%99%D7%93%D7%95%D7%A8%20%D7%94%D7%A2%D7%91%D7%95%D7%93%D7%94%20%D7%A9%D7%9C%D7%99.%20%D7%9E%D7%90%D7%92%D7%A8%20GitHub%3A%20ofer8070-lab%2FWork-schedule.%20%D7%A7%D7%99%D7%A9%D7%95%D7%A8%3A%20https%3A%2F%2Fofer8070-lab.github.io%2FWork-schedule%2F%20.%20%D7%91%D7%93%D7%95%D7%A7%20%D7%90%D7%AA%20%D7%94%D7%A7%D7%95%D7%93%20%D7%94%D7%A2%D7%93%D7%9B%D7%A0%D7%99%20%D7%9C%D7%A4%D7%A0%D7%99%20%D7%91%D7%99%D7%A6%D7%95%D7%A2%20%D7%A9%D7%99%D7%A0%D7%95%D7%99%D7%99%D7%9D." target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#222;color:white;border-radius:8px;padding:10px 14px;text-decoration:none;font-weight:bold">שדרוג באמצעות ChatGPT</a>
-                <a id="updateAppLink" href="https://ofer8070-lab.github.io/Work-schedule/?refresh=20270102-weekly-notes-wa" style="display:inline-block;border:1px solid #777;border-radius:8px;padding:10px 14px;background:white;color:#111;font-weight:bold;text-decoration:none">🔄 עדכן גרסה</a><small id="appBuildLabel" style="display:block;width:100%;text-align:right;color:#555">גרסה 2027.01.02.2</small>
+                <a id="updateAppLink" href="https://ofer8070-lab.github.io/Work-schedule/?refresh=20270102-contacts" style="display:inline-block;border:1px solid #777;border-radius:8px;padding:10px 14px;background:white;color:#111;font-weight:bold;text-decoration:none">🔄 עדכן גרסה</a><small id="appBuildLabel" style="display:block;width:100%;text-align:right;color:#555">גרסה 2027.01.02.3</small>
 <script>
 (function(){
  const link=document.getElementById('updateAppLink');
@@ -489,6 +526,21 @@ body.full-schedule-open #weeklyNotes:not(.has-note),body.preview-active #weeklyN
             </div>
 
         </div>
+        <section id="scheduleContacts" aria-label="רשימת עובדים לשליחה">
+          <h2 id="contactTitle">עובדים לשליחה</h2>
+          <div id="contactRows"></div>
+          <form id="contactForm" class="contact-form">
+            <input id="contactName" type="text" maxlength="80" placeholder="שם העובד" aria-label="שם העובד" required>
+            <input id="contactPhone" type="tel" dir="ltr" placeholder="05X-XXXXXXX" aria-label="מספר טלפון" required>
+            <button type="submit">הוסף</button>
+          </form>
+          <div class="contact-actions">
+            <button type="button" id="contactBroadcast" class="contact-primary">שלח לכולם בוואטסאפ</button>
+            <button type="button" id="contactCopy">העתק לרשימת תפוצה</button>
+          </div>
+          <p class="contact-hint">לשליחה לכולם, בחר רשימת תפוצה או נמענים בוואטסאפ ואשר שליחה. שליחה ליד שם העובד פותחת צ׳אט אישי.</p>
+          <p class="contact-status" id="contactStatus" role="status" aria-live="polite"></p>
+        </section>
     </div>
 
     <script>
@@ -1219,12 +1271,88 @@ body.full-schedule-open #weeklyNotes:not(.has-note),body.preview-active #weeklyN
   }));
   const names=[''],hours=[''],colors=[''];const cells=rows.map(row=>row.flatMap(([h,n,c])=>{if(!names.includes(n)){names.push(n);colors.push(c)}if(!hours.includes(h))hours.push(h);return [names.indexOf(n),hours.indexOf(h)]}));const data=[4,siteSelect.options[siteSelect.selectedIndex].text,start,names,hours,colors,cells,closed,weeklyNoteHe.value.trim(),weeklyNoteAr.value.trim()];const raw=encodeURIComponent(JSON.stringify(data)).replace(/%([0-9A-F]{2})/g,(_,x)=>String.fromCharCode(parseInt(x,16)));const token=btoa(raw).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');return 'https://ofer8070-lab.github.io/Work-schedule/view-week.html?s='+token;
  }
- window.sendPersonalSchedule=function(){
-   const url=makeLink();if(!url)return;
-   const lines=['סידור עבודה שבועי - '+siteSelect.options[siteSelect.selectedIndex].text,url,weeklyNoteHe.value.trim(),weeklyNoteAr.value.trim()].filter(Boolean);
-   location.href='https://wa.me/?text='+encodeURIComponent(lines.join('\n'));
-  };
+ function makeMessage(){
+   const url=makeLink();if(!url)return null;
+   return ['סידור עבודה שבועי - '+siteSelect.options[siteSelect.selectedIndex].text,url,weeklyNoteHe.value.trim(),weeklyNoteAr.value.trim()].filter(Boolean).join('\n');
+ }
+ window.sendPersonalSchedule=function(){const msg=makeMessage();if(msg)location.href='https://wa.me/?text='+encodeURIComponent(msg)};
+ window.buildScheduleMessage=makeMessage;
  window.copyPersonalSchedule=async function(){const url=makeLink();if(!url)return;const field=document.getElementById('personalLink');field.hidden=false;field.value=url;try{await navigator.clipboard.writeText(url);alert('הקישור הועתק')}catch(e){field.focus();field.select();}};
+})();
+</script>
+<script>
+(function(){
+ const title=document.getElementById('contactTitle'), rows=document.getElementById('contactRows'), form=document.getElementById('contactForm'), nameField=document.getElementById('contactName'), phoneField=document.getElementById('contactPhone'), status=document.getElementById('contactStatus'), broadcast=document.getElementById('contactBroadcast'), copy=document.getElementById('contactCopy');
+ const storageKey=()=> 'schedule-contacts-v1-'+siteSelect.value;
+ let contacts=[];
+ function normalizePhone(value){
+   const raw=String(value).trim();
+   if(!/^[+\d\s().-]+$/.test(raw))return '';
+   let digits=raw.replace(/\D/g,'');
+   if(digits.startsWith('00'))digits=digits.slice(2);
+   else if(digits.startsWith('0'))digits='972'+digits.slice(1);
+   return /^[1-9]\d{7,14}$/.test(digits)?digits:'';
+ }
+ function showStatus(message){status.textContent=message}
+ function save(){
+   try{localStorage.setItem(storageKey(),JSON.stringify(contacts));return true}
+   catch(e){showStatus('לא ניתן לשמור במכשיר. השינויים לא נשמרו.');return false}
+ }
+ function load(){
+   try{contacts=JSON.parse(localStorage.getItem(storageKey())||'[]');if(!Array.isArray(contacts))contacts=[]}
+   catch(e){contacts=[]}
+   render();
+ }
+ function render(){
+   title.textContent='עובדים לשליחה - '+siteSelect.options[siteSelect.selectedIndex].text+' ('+contacts.length+')';
+   rows.replaceChildren();
+   if(!contacts.length){const empty=document.createElement('p');empty.className='contact-hint';empty.textContent='טרם נוספו עובדים למתחם זה';rows.append(empty)}
+   contacts.forEach((contact,i)=>{
+     const row=document.createElement('div');row.className='contact-row';
+     const name=document.createElement('input');name.value=contact.name;name.maxLength=80;name.setAttribute('aria-label','שם עובד '+(i+1));
+     const phone=document.createElement('input');phone.type='tel';phone.dir='ltr';phone.value='+'+contact.phone;phone.setAttribute('aria-label','טלפון '+contact.name);
+     function update(){
+       const n=name.value.trim(),p=normalizePhone(phone.value);
+       if(!n||!p||contacts.some((c,j)=>j!==i&&c.phone===p)){
+         showStatus('יש להזין שם ומספר תקין שאינו כפול');name.value=contact.name;phone.value='+'+contact.phone;return;
+       }
+       const old={...contact};contact.name=n;contact.phone=p;
+       if(save()){showStatus('פרטי העובד נשמרו');phone.value='+'+p;phone.setAttribute('aria-label','טלפון '+n)}
+       else{Object.assign(contact,old);name.value=old.name;phone.value='+'+old.phone}
+     }
+     name.addEventListener('change',update);phone.addEventListener('change',update);
+     const send=document.createElement('button');send.type='button';send.className='contact-send';send.textContent='שלח';send.setAttribute('aria-label','שליחה אישית');
+     send.addEventListener('click',()=>{
+       const message=window.buildScheduleMessage();if(!message)return;
+       location.href='https://wa.me/'+contact.phone+'?text='+encodeURIComponent(message);
+     });
+     const remove=document.createElement('button');remove.type='button';remove.textContent='×';remove.setAttribute('aria-label','הסר עובד');
+     remove.addEventListener('click',()=>{if(!confirm('להסיר את '+contact.name+' מהרשימה?'))return;const removed=contacts.splice(i,1)[0];if(save())render();else contacts.splice(i,0,removed)});
+     row.append(name,phone,send,remove);rows.append(row);
+   });
+   broadcast.disabled=copy.disabled=!contacts.length;
+ }
+ form.addEventListener('submit',event=>{
+   event.preventDefault();const name=nameField.value.trim(),phone=normalizePhone(phoneField.value);
+   if(!name||!phone){showStatus('יש להזין שם ומספר תקין');return}
+   if(contacts.some(c=>c.phone===phone)){showStatus('מספר הטלפון כבר קיים ברשימה');return}
+   contacts.push({name,phone});
+   if(save()){form.reset();render();showStatus('העובד נוסף')}else contacts.pop();
+ });
+ siteSelect.addEventListener('change',()=>{form.reset();showStatus('');load()});
+ broadcast.addEventListener('click',()=>{
+   if(!contacts.length)return;
+   const message=window.buildScheduleMessage();if(!message)return;
+   location.href='https://wa.me/?text='+encodeURIComponent(message);
+ });
+ copy.addEventListener('click',async()=>{
+   if(!contacts.length)return;
+   const message=window.buildScheduleMessage();if(!message)return;
+   try{await navigator.clipboard.writeText(message);showStatus('ההודעה הועתקה. הדבק אותה ברשימת התפוצה של המתחם בוואטסאפ.')}
+   catch(e){const field=document.createElement('textarea');field.value=message;field.readOnly=true;field.rows=4;field.style.cssText='width:100%;color:#111;font-size:16px';status.replaceChildren(field);field.focus();field.select();try{if(document.execCommand('copy'))showStatus('ההודעה הועתקה. הדבק אותה ברשימת התפוצה של המתחם.')}catch(e){}}
+ });
+ load();
+ if(window.scheduleContactImportStatus){showStatus(window.scheduleContactImportStatus);delete window.scheduleContactImportStatus}
 })();
 </script>
 <script>
