@@ -368,6 +368,19 @@ body.full-schedule-open .manager-topbar{display:none}
 #managementToggle[aria-expanded="true"]{background:#ddd}
 body.full-schedule-open #managementToggle,body.preview-active #managementToggle{display:none!important}
 @media print{#managementToggle{display:none!important}}
+#weeklyNotes{margin:10px 0 0;text-align:center;width:100%;box-sizing:border-box;color:#c00000}
+#weeklyNotes label{display:block;font-size:19px;font-weight:800;margin:6px 0 3px}
+#weeklyNotes textarea{display:block;width:100%;box-sizing:border-box;min-height:64px;padding:7px;border:1px solid #dc2626;border-radius:8px;background:#fff;color:#c00000;font:700 clamp(19px,4.5vw,26px)/1.4 Arial,sans-serif;resize:vertical;text-align:center}
+#weeklyNotes textarea::placeholder{color:#a14d4d;font-size:16px}
+#weeklyNoteMeta{display:flex;justify-content:space-between;align-items:center;color:#555;font:14px Arial,sans-serif;gap:8px}
+#weeklyNotePreview{display:none;white-space:pre-wrap;overflow-wrap:anywhere;font:800 clamp(20px,4.5vw,28px)/1.45 Arial,sans-serif;color:#c00000}
+#weeklyNotePreview p{margin:6px 0}
+body.full-schedule-open #weeklyNoteEditor,body.preview-active #weeklyNoteEditor{display:none}
+body.full-schedule-open #weeklyNotePreview,body.preview-active #weeklyNotePreview{display:block}
+body.full-schedule-open #weeklyNotePreview{color:#ff5252}
+#weeklyNotePreview [hidden]{display:none!important}
+body.full-schedule-open #weeklyNotes:not(.has-note),body.preview-active #weeklyNotes:not(.has-note){display:none}
+@media print{#weeklyNoteEditor{display:none!important}#weeklyNotePreview{display:block}#weeklyNotes:not(.has-note){display:none}}
 
 </style>
 </head>
@@ -379,7 +392,7 @@ body.full-schedule-open #managementToggle,body.preview-active #managementToggle{
             <summary style="cursor:pointer;font-weight:bold;padding:6px;list-style:none" aria-label="הגדרות">⚙️ הגדרות</summary>
             <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;padding:8px 0">
                 <a href="https://chatgpt.com/?q=%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%A9%D7%93%D7%A8%D7%92%20%D7%90%D7%AA%20%D7%90%D7%A4%D7%9C%D7%99%D7%A7%D7%A6%D7%99%D7%99%D7%AA%20%D7%A1%D7%99%D7%93%D7%95%D7%A8%20%D7%94%D7%A2%D7%91%D7%95%D7%93%D7%94%20%D7%A9%D7%9C%D7%99.%20%D7%9E%D7%90%D7%92%D7%A8%20GitHub%3A%20ofer8070-lab%2FWork-schedule.%20%D7%A7%D7%99%D7%A9%D7%95%D7%A8%3A%20https%3A%2F%2Fofer8070-lab.github.io%2FWork-schedule%2F%20.%20%D7%91%D7%93%D7%95%D7%A7%20%D7%90%D7%AA%20%D7%94%D7%A7%D7%95%D7%93%20%D7%94%D7%A2%D7%93%D7%9B%D7%A0%D7%99%20%D7%9C%D7%A4%D7%A0%D7%99%20%D7%91%D7%99%D7%A6%D7%95%D7%A2%20%D7%A9%D7%99%D7%A0%D7%95%D7%99%D7%99%D7%9D." target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#222;color:white;border-radius:8px;padding:10px 14px;text-decoration:none;font-weight:bold">שדרוג באמצעות ChatGPT</a>
-                <a id="updateAppLink" href="https://ofer8070-lab.github.io/Work-schedule/?refresh=20261225-18-dates" style="display:inline-block;border:1px solid #777;border-radius:8px;padding:10px 14px;background:white;color:#111;font-weight:bold;text-decoration:none">🔄 עדכן גרסה</a><small id="appBuildLabel" style="display:block;width:100%;text-align:right;color:#555">גרסה 2026.12.25.18</small>
+                <a id="updateAppLink" href="https://ofer8070-lab.github.io/Work-schedule/?refresh=20270102-weekly-notes" style="display:inline-block;border:1px solid #777;border-radius:8px;padding:10px 14px;background:white;color:#111;font-weight:bold;text-decoration:none">🔄 עדכן גרסה</a><small id="appBuildLabel" style="display:block;width:100%;text-align:right;color:#555">גרסה 2027.01.02.1</small>
 <script>
 (function(){
  const link=document.getElementById('updateAppLink');
@@ -427,6 +440,19 @@ body.full-schedule-open #managementToggle,body.preview-active #managementToggle{
                 <div class="header-cell" ondblclick="clearDay(6)" title="לחיצה כפולה למחיקת כל הנתונים ביום זה"><span class="date-label" id="date-6">-</span></div>
 
             </div>
+            <section id="weeklyNotes" aria-label="הערות לסידור השבועי">
+                <div id="weeklyNoteEditor">
+                    <label for="weeklyNoteHe">הערות</label>
+                    <textarea id="weeklyNoteHe" dir="rtl" maxlength="80" rows="2" placeholder="הקלד הערה בעברית (עד 80 תווים)"></textarea>
+                    <div id="weeklyNoteMeta"><span id="weeklyNoteCount">0/80</span><span id="weeklyNoteStatus" role="status" aria-live="polite"></span></div>
+                    <label for="weeklyNoteAr" lang="ar">ملاحظات بالعربية</label>
+                    <textarea id="weeklyNoteAr" dir="rtl" lang="ar" rows="2" placeholder="התרגום לערבית יופיע כאן"></textarea>
+                </div>
+                <div id="weeklyNotePreview">
+                    <p id="weeklyNotePreviewHe" dir="rtl" lang="he" hidden></p>
+                    <p id="weeklyNotePreviewAr" dir="rtl" lang="ar" hidden></p>
+                </div>
+            </section>
         </div>
 
         </div><!-- scheduleScreen -->
@@ -491,6 +517,86 @@ body.full-schedule-open #managementToggle,body.preview-active #managementToggle{
         const startDateInput = document.getElementById('startDateInput');
         const date0Label = document.getElementById('date-0-label');
         const rowToggleBtn = document.getElementById('rowToggleBtn');
+        const weeklyNoteHe = document.getElementById('weeklyNoteHe');
+        const weeklyNoteAr = document.getElementById('weeklyNoteAr');
+        const weeklyNoteStatus = document.getElementById('weeklyNoteStatus');
+        const weeklyNoteCount = document.getElementById('weeklyNoteCount');
+        let weeklyNoteKey = null, weeklyNoteTimer = null, weeklyNoteController = null, weeklyNoteRevision = 0;
+        function cancelWeeklyTranslation(){
+            clearTimeout(weeklyNoteTimer); weeklyNoteTimer = null;
+            if(weeklyNoteController) weeklyNoteController.abort();
+            weeklyNoteController = null; weeklyNoteRevision++;
+        }
+        function refreshWeeklyNote(){
+            weeklyNoteCount.textContent = weeklyNoteHe.value.length + '/80';
+            const he = document.getElementById('weeklyNotePreviewHe');
+            const ar = document.getElementById('weeklyNotePreviewAr');
+            he.textContent = weeklyNoteHe.value.trim(); he.hidden = !he.textContent;
+            ar.textContent = weeklyNoteAr.value.trim(); ar.hidden = !ar.textContent;
+            document.getElementById('weeklyNotes').classList.toggle('has-note', !he.hidden || !ar.hidden);
+        }
+        function saveWeeklyNote(){
+            if(weeklyNoteKey) localStorage.setItem(weeklyNoteKey,JSON.stringify({he:weeklyNoteHe.value,ar:weeklyNoteAr.value}));
+            refreshWeeklyNote();
+        }
+        async function translateWeeklyNote(){
+            const source = weeklyNoteHe.value.trim();
+            if(!source || !weeklyNoteKey || weeklyNoteAr.value.trim()) return;
+            cancelWeeklyTranslation();
+            const revision = weeklyNoteRevision, key = weeklyNoteKey;
+            const controller = new AbortController(); weeklyNoteController = controller;
+            weeklyNoteStatus.textContent = 'מתרגם לערבית...';
+            const timeout = setTimeout(()=>controller.abort(),10000);
+            try{
+                const response = await fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(source)+'&langpair=he%7Car',{signal:controller.signal});
+                if(!response.ok) throw Error('translation');
+                const result = await response.json();
+                const translated = String(result.responseData?.translatedText || '').trim();
+                if(Number(result.responseStatus)!==200 || !/[\u0600-\u06ff]/.test(translated)) throw Error('translation');
+                if(revision!==weeklyNoteRevision || key!==weeklyNoteKey || source!==weeklyNoteHe.value.trim()) return;
+                weeklyNoteAr.value = translated;
+                weeklyNoteStatus.textContent = 'התרגום מוכן (אפשר לתקן)';
+                saveWeeklyNote();
+            }catch(e){
+                if(revision===weeklyNoteRevision && key===weeklyNoteKey) weeklyNoteStatus.textContent = 'התרגום לא זמין. אפשר למלא ערבית ידנית.';
+            }finally{
+                clearTimeout(timeout);
+                if(weeklyNoteController===controller) weeklyNoteController=null;
+            }
+        }
+        function queueWeeklyTranslation(){
+            if(!weeklyNoteHe.value.trim()) return;
+            weeklyNoteStatus.textContent = 'ממתין לתרגום...';
+            weeklyNoteTimer=setTimeout(translateWeeklyNote,650);
+        }
+        function loadWeeklyNote(){
+            const key = startDateInput.value ? 'weekly-note-'+siteSelect.value+'-'+startDateInput.value : '';
+            if(key===weeklyNoteKey) return;
+            cancelWeeklyTranslation(); weeklyNoteKey=key;
+            let note={};
+            try{note=key?JSON.parse(localStorage.getItem(key)||'{}')||{}:{}}catch(e){}
+            weeklyNoteHe.value=typeof note.he==='string'?note.he.slice(0,80):'';
+            weeklyNoteAr.value=typeof note.ar==='string'?note.ar:'';
+            weeklyNoteHe.disabled=weeklyNoteAr.disabled=!key;
+            weeklyNoteStatus.textContent=key?'':'בחר תאריך תחילת שבוע';
+            refreshWeeklyNote();
+            if(weeklyNoteHe.value.trim()&&!weeklyNoteAr.value.trim()) queueWeeklyTranslation();
+        }
+        weeklyNoteHe.addEventListener('input',()=>{
+            cancelWeeklyTranslation();
+            weeklyNoteHe.value=weeklyNoteHe.value.slice(0,80);
+            weeklyNoteAr.value=''; weeklyNoteStatus.textContent='';
+            saveWeeklyNote(); queueWeeklyTranslation();
+        });
+        weeklyNoteAr.addEventListener('input',()=>{
+            cancelWeeklyTranslation(); weeklyNoteStatus.textContent=''; saveWeeklyNote();
+        });
+        function weeklyNoteReady(){
+            if(!weeklyNoteHe.value.trim() || weeklyNoteAr.value.trim()) return true;
+            if(!weeklyNoteController && !weeklyNoteTimer) translateWeeklyNote();
+            alert('יש להמתין לתרגום לערבית או למלא אותו ידנית לפני השיתוף.');
+            return false;
+        }
         
         const autoCopyToggle = document.getElementById('autoCopyToggle');
         const autoCopyContainer = document.getElementById('autoCopyContainer');
@@ -548,6 +654,7 @@ body.full-schedule-open #managementToggle,body.preview-active #managementToggle{
         }
 
         async function shareSchedule() {
+            if(!weeklyNoteReady()) return;
             const btn = document.querySelector('button[onclick="shareSchedule()"]');
             const originalText = btn.innerHTML;
             btn.innerHTML = '⏳ רגע...';
@@ -1002,6 +1109,7 @@ body.full-schedule-open #managementToggle,body.preview-active #managementToggle{
         startDateInput.onchange = function() {
             localStorage.setItem(`startDate-${siteSelect.value}`, this.value);
             updateDateLabels(this.value);
+            loadWeeklyNote();
         };
 
         function loadSiteData() {
@@ -1014,6 +1122,7 @@ body.full-schedule-open #managementToggle,body.preview-active #managementToggle{
             else { startDateInput.value=""; date0Label.textContent=""; for(let i=1;i<=6;i++) { const t = document.getElementById(`date-${i}`); if(t) t.textContent="-"; } }
 
 
+            loadWeeklyNote();
             const maxRowIdx = 2 + (pairCount * 2);
             for(let r=2; r<maxRowIdx; r++) {
                 for(let c=0; c<7; c++) {
@@ -1101,13 +1210,14 @@ body.full-schedule-open #managementToggle,body.preview-active #managementToggle{
 (function(){
  function makeLink(){
   const start=startDateInput.value;if(!start){alert('יש לבחור תאריך תחילת שבוע לפני השליחה');return null}
+  if(!weeklyNoteReady())return null;
   const closed=Array.from({length:7},(_,c)=>Boolean(JSON.parse(localStorage.getItem(siteSelect.value+'-closedDay-'+c)||'{"closed":false}').closed));
   const rows=Array.from({length:pairCount},(_,i)=>Array.from({length:7},(_,c)=>{
    if(closed[c])return ['','',''];
    const h=document.getElementById('cell-'+(2+i*2)+'-'+c)?.value||'',n=document.getElementById('cell-'+(3+i*2)+'-'+c)?.value||'';
    return [h,n,getEmployeeColor(n)||''];
   }));
-  const names=[''],hours=[''],colors=[''];const cells=rows.map(row=>row.flatMap(([h,n,c])=>{if(!names.includes(n)){names.push(n);colors.push(c)}if(!hours.includes(h))hours.push(h);return [names.indexOf(n),hours.indexOf(h)]}));const data=[4,siteSelect.options[siteSelect.selectedIndex].text,start,names,hours,colors,cells,closed,''];const raw=encodeURIComponent(JSON.stringify(data)).replace(/%([0-9A-F]{2})/g,(_,x)=>String.fromCharCode(parseInt(x,16)));const token=btoa(raw).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');return 'https://ofer8070-lab.github.io/Work-schedule/view-week.html?s='+token;
+  const names=[''],hours=[''],colors=[''];const cells=rows.map(row=>row.flatMap(([h,n,c])=>{if(!names.includes(n)){names.push(n);colors.push(c)}if(!hours.includes(h))hours.push(h);return [names.indexOf(n),hours.indexOf(h)]}));const data=[4,siteSelect.options[siteSelect.selectedIndex].text,start,names,hours,colors,cells,closed,weeklyNoteHe.value.trim(),weeklyNoteAr.value.trim()];const raw=encodeURIComponent(JSON.stringify(data)).replace(/%([0-9A-F]{2})/g,(_,x)=>String.fromCharCode(parseInt(x,16)));const token=btoa(raw).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');return 'https://ofer8070-lab.github.io/Work-schedule/view-week.html?s='+token;
  }
  window.sendPersonalSchedule=function(){const url=makeLink();if(url)location.href='https://wa.me/?text='+encodeURIComponent('סידור עבודה שבועי - '+siteSelect.options[siteSelect.selectedIndex].text+'\n'+url)};
  window.copyPersonalSchedule=async function(){const url=makeLink();if(!url)return;const field=document.getElementById('personalLink');field.hidden=false;field.value=url;try{await navigator.clipboard.writeText(url);alert('הקישור הועתק')}catch(e){field.focus();field.select();}};
@@ -1160,7 +1270,7 @@ body.full-schedule-open #managementToggle,body.preview-active #managementToggle{
  }
  save.addEventListener('click',shareImage);
  async function open(){
-   if(!title.hidden)return;
+   if(!title.hidden || !weeklyNoteReady())return;
    const activeSession=++session;
    resetImage();savedScroll=window.scrollY;previousInert=grid.inert;
    const siteName=siteSelect.options[siteSelect.selectedIndex].text;
