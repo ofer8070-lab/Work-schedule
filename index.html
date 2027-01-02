@@ -370,10 +370,10 @@ body.full-schedule-open #managementToggle,body.preview-active #managementToggle{
 @media print{#managementToggle{display:none!important}}
 #weeklyNotes{margin:10px 0 0;text-align:center;width:100%;box-sizing:border-box;color:#c00000}
 #weeklyNotes label{display:block;font-size:19px;font-weight:800;margin:6px 0 3px}
-#weeklyNotes textarea{display:block;width:100%;box-sizing:border-box;min-height:64px;padding:7px;border:1px solid #dc2626;border-radius:8px;background:#fff;color:#c00000;font:700 clamp(19px,4.5vw,26px)/1.4 Arial,sans-serif;resize:vertical;text-align:center}
+#weeklyNotes textarea{display:block;width:100%;box-sizing:border-box;min-height:84px;padding:7px;border:1px solid #dc2626;border-radius:8px;background:#fff;color:#c00000;font:700 clamp(24.7px,5.85vw,33.8px)/1.4 Arial,sans-serif;resize:vertical;text-align:center}
 #weeklyNotes textarea::placeholder{color:#a14d4d;font-size:16px}
 #weeklyNoteMeta{display:flex;justify-content:space-between;align-items:center;color:#555;font:14px Arial,sans-serif;gap:8px}
-#weeklyNotePreview{display:none;white-space:pre-wrap;overflow-wrap:anywhere;font:800 clamp(20px,4.5vw,28px)/1.45 Arial,sans-serif;color:#c00000}
+#weeklyNotePreview{display:none;white-space:pre-wrap;overflow-wrap:anywhere;font:800 clamp(26px,5.85vw,36.4px)/1.45 Arial,sans-serif;color:#c00000}
 #weeklyNotePreview p{margin:6px 0}
 body.full-schedule-open #weeklyNoteEditor,body.preview-active #weeklyNoteEditor{display:none}
 body.full-schedule-open #weeklyNotePreview,body.preview-active #weeklyNotePreview{display:block}
@@ -392,7 +392,7 @@ body.full-schedule-open #weeklyNotes:not(.has-note),body.preview-active #weeklyN
             <summary style="cursor:pointer;font-weight:bold;padding:6px;list-style:none" aria-label="הגדרות">⚙️ הגדרות</summary>
             <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;padding:8px 0">
                 <a href="https://chatgpt.com/?q=%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%A9%D7%93%D7%A8%D7%92%20%D7%90%D7%AA%20%D7%90%D7%A4%D7%9C%D7%99%D7%A7%D7%A6%D7%99%D7%99%D7%AA%20%D7%A1%D7%99%D7%93%D7%95%D7%A8%20%D7%94%D7%A2%D7%91%D7%95%D7%93%D7%94%20%D7%A9%D7%9C%D7%99.%20%D7%9E%D7%90%D7%92%D7%A8%20GitHub%3A%20ofer8070-lab%2FWork-schedule.%20%D7%A7%D7%99%D7%A9%D7%95%D7%A8%3A%20https%3A%2F%2Fofer8070-lab.github.io%2FWork-schedule%2F%20.%20%D7%91%D7%93%D7%95%D7%A7%20%D7%90%D7%AA%20%D7%94%D7%A7%D7%95%D7%93%20%D7%94%D7%A2%D7%93%D7%9B%D7%A0%D7%99%20%D7%9C%D7%A4%D7%A0%D7%99%20%D7%91%D7%99%D7%A6%D7%95%D7%A2%20%D7%A9%D7%99%D7%A0%D7%95%D7%99%D7%99%D7%9D." target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#222;color:white;border-radius:8px;padding:10px 14px;text-decoration:none;font-weight:bold">שדרוג באמצעות ChatGPT</a>
-                <a id="updateAppLink" href="https://ofer8070-lab.github.io/Work-schedule/?refresh=20270102-weekly-notes" style="display:inline-block;border:1px solid #777;border-radius:8px;padding:10px 14px;background:white;color:#111;font-weight:bold;text-decoration:none">🔄 עדכן גרסה</a><small id="appBuildLabel" style="display:block;width:100%;text-align:right;color:#555">גרסה 2027.01.02.1</small>
+                <a id="updateAppLink" href="https://ofer8070-lab.github.io/Work-schedule/?refresh=20270102-weekly-notes-wa" style="display:inline-block;border:1px solid #777;border-radius:8px;padding:10px 14px;background:white;color:#111;font-weight:bold;text-decoration:none">🔄 עדכן גרסה</a><small id="appBuildLabel" style="display:block;width:100%;text-align:right;color:#555">גרסה 2027.01.02.2</small>
 <script>
 (function(){
  const link=document.getElementById('updateAppLink');
@@ -470,7 +470,7 @@ body.full-schedule-open #weeklyNotes:not(.has-note),body.preview-active #weeklyN
                 </div>
 
                 
-                <div style="padding:10px;border:1px solid #cbd5e1;border-radius:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center"><span style="font-weight:bold">שיתוף סידור התחנה</span><button type="button" id="fullScheduleBtn" style="background:#166534;color:white;border-radius:8px;padding:9px;font-weight:bold">⛶ מסך מלא</button><button type="button" onclick="copyPersonalSchedule()" style="border:1px solid #64748b;border-radius:8px;padding:9px">העתק קישור</button><input id="personalLink" readonly hidden aria-label="קישור לסידור התחנה" style="width:100%;border:1px solid #64748b;padding:8px;direction:ltr"></div>
+                <div style="padding:10px;border:1px solid #cbd5e1;border-radius:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center"><span style="font-weight:bold">שיתוף סידור התחנה</span><button type="button" id="fullScheduleBtn" style="background:#166534;color:white;border-radius:8px;padding:9px;font-weight:bold">⛶ מסך מלא</button><button type="button" onclick="sendPersonalSchedule()" style="background:#15803d;color:white;border-radius:8px;padding:9px;font-weight:bold">שלח לוואטסאפ</button><button type="button" onclick="copyPersonalSchedule()" style="border:1px solid #64748b;border-radius:8px;padding:9px">העתק קישור</button><input id="personalLink" readonly hidden aria-label="קישור לסידור התחנה" style="width:100%;border:1px solid #64748b;padding:8px;direction:ltr"></div>
                 <div class="flex justify-center mt-3 gap-4">
                     <!-- כפתור הוספת/הסרת שורות -->
                     <button id="rowToggleBtn" class="row-toggle-btn" title="לחיצה להוספה | לחיצה כפולה להסרה">
@@ -1219,7 +1219,11 @@ body.full-schedule-open #weeklyNotes:not(.has-note),body.preview-active #weeklyN
   }));
   const names=[''],hours=[''],colors=[''];const cells=rows.map(row=>row.flatMap(([h,n,c])=>{if(!names.includes(n)){names.push(n);colors.push(c)}if(!hours.includes(h))hours.push(h);return [names.indexOf(n),hours.indexOf(h)]}));const data=[4,siteSelect.options[siteSelect.selectedIndex].text,start,names,hours,colors,cells,closed,weeklyNoteHe.value.trim(),weeklyNoteAr.value.trim()];const raw=encodeURIComponent(JSON.stringify(data)).replace(/%([0-9A-F]{2})/g,(_,x)=>String.fromCharCode(parseInt(x,16)));const token=btoa(raw).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');return 'https://ofer8070-lab.github.io/Work-schedule/view-week.html?s='+token;
  }
- window.sendPersonalSchedule=function(){const url=makeLink();if(url)location.href='https://wa.me/?text='+encodeURIComponent('סידור עבודה שבועי - '+siteSelect.options[siteSelect.selectedIndex].text+'\n'+url)};
+ window.sendPersonalSchedule=function(){
+   const url=makeLink();if(!url)return;
+   const lines=['סידור עבודה שבועי - '+siteSelect.options[siteSelect.selectedIndex].text,url,weeklyNoteHe.value.trim(),weeklyNoteAr.value.trim()].filter(Boolean);
+   location.href='https://wa.me/?text='+encodeURIComponent(lines.join('\n'));
+  };
  window.copyPersonalSchedule=async function(){const url=makeLink();if(!url)return;const field=document.getElementById('personalLink');field.hidden=false;field.value=url;try{await navigator.clipboard.writeText(url);alert('הקישור הועתק')}catch(e){field.focus();field.select();}};
 })();
 </script>
